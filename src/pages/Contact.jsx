@@ -1,7 +1,9 @@
 import { site } from '../site.config'
 import Seo from '../components/Seo'
 import PhoneForm from '../components/PhoneForm'
-import { ArrowRight, Instagram, Phone } from '../components/Icons'
+import { ArrowRight, Check, Instagram, Phone, YouTube } from '../components/Icons'
+
+const updates = ['New podcast episodes', 'Easy-to-read articles', 'Community news and events']
 
 export default function Contact() {
   return (
@@ -14,23 +16,45 @@ export default function Contact() {
       <div className="container contact-page__grid">
         <div className="contact-page__intro">
           <p className="eyebrow">Contact</p>
-          <h1 className="contact-page__title">We’d love to hear from you.</h1>
-          <p className="contact-page__lead">Questions, topic ideas, collaborations, or just to say hello.</p>
+          <h1 className="contact-page__title">
+            We’d love to <span className="contact-page__accent">hear from you.</span>
+          </h1>
+          <p className="contact-page__lead">
+            Questions, topic ideas, collaborations, or just to say hello. Your question could become our next episode.
+          </p>
+        </div>
 
-          <div className="contact-tile">
-            <span className="contact-tile__icon"><Phone /></span>
-            <div className="contact-tile__body">
+        <div className="panel contact-page__card">
+          <div className="contact-page__card-head">
+            <span className="panel__icon"><Phone /></span>
+            <div>
               <h2>Get updates on your phone</h2>
-              <p>New episodes, articles and community news.</p>
-              <PhoneForm source="contact" inline />
+              <p>Free, and you can opt out anytime.</p>
             </div>
           </div>
+          <ul className="contact-page__perks">
+            {updates.map((item) => (
+              <li key={item}><Check width={14} height={14} /> {item}</li>
+            ))}
+          </ul>
+          <PhoneForm source="contact" compact />
+        </div>
 
+        <div className="contact-page__social">
+          <p className="contact-page__social-label">Talk to us</p>
           <a href={site.social.instagram} target="_blank" rel="noreferrer" className="contact-tile contact-tile--ink">
             <span className="contact-tile__icon"><Instagram /></span>
             <div className="contact-tile__body">
               <h2>Message us on Instagram</h2>
               <p>DM us at {site.social.instagramHandle}</p>
+            </div>
+            <ArrowRight className="contact-tile__arrow" />
+          </a>
+          <a href={site.social.youtube} target="_blank" rel="noopener noreferrer" className="contact-tile contact-tile--light">
+            <span className="contact-tile__icon"><YouTube /></span>
+            <div className="contact-tile__body">
+              <h2>Watch the podcast</h2>
+              <p>New episodes on YouTube</p>
             </div>
             <ArrowRight className="contact-tile__arrow" />
           </a>
