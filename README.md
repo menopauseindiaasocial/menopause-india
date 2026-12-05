@@ -20,7 +20,7 @@ Copy `.env.example` to `.env` and fill in:
 | `VITE_SITE_URL` | The live domain. Used for canonical links, the sitemap and social previews. |
 | `VITE_GA_ID` | Google Analytics 4 measurement ID (`G-XXXX`). Page views, podcast plays, shares and form sign-ups are tracked. |
 | `VITE_GSC_VERIFICATION` | Google Search Console HTML-tag code. After verifying, submit `/sitemap.xml` in Search Console. |
-| `VITE_FORMS_ENDPOINT` | Where phone, newsletter and contact submissions go. `docs/google-sheets-leads.gs` sets up a free Google Sheet in about 5 minutes. |
+| `VITE_FORMS_ENDPOINT` | Where phone and newsletter submissions go. `docs/google-sheets-leads.gs` sets up a free Google Sheet in about 5 minutes. |
 
 Rebuild after changing `.env`.
 

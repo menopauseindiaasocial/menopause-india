@@ -3,14 +3,10 @@ import { Resend } from 'resend'
 const isEmail = (value) =>
   typeof value === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())
 
-// What each form must send. The contact form has no phone field and the
-// newsletter form only has an email, so they cannot share the lead-form rules.
+// What each form must send. The newsletter form only has an email, so it
+// cannot share the lead-form rules.
 function validate(type, body) {
   if (!isEmail(body.email)) return 'Please enter a valid email address.'
-  if (type === 'contact') {
-    if (!body.name || !body.message) return 'Please provide your name and a message.'
-    return null
-  }
   if (type === 'newsletter') return null
   if (!body.phone || body.consent !== 'yes') {
     return 'Please provide your phone, email, and consent.'
@@ -36,7 +32,6 @@ async function sendEmail(type, body) {
   if (!apiKey) return false
   const resend = new Resend(apiKey)
   const subjects = {
-    contact: 'New Contact Message - Menopause India',
     newsletter: 'New Newsletter Signup - Menopause India',
   }
   const { error } = await resend.emails.send({
@@ -71,7 +66,7 @@ export default async function handler(req, res) {
 
   try {
     const body = typeof req.body === 'string' ? JSON.parse(req.body) : req.body || {}
-    const type = ['contact', 'newsletter'].includes(body.type) ? body.type : 'phone'
+    const type = body.type === 'newsletter' ? 'newsletter' : 'phone'
 
     const problem = validate(type, body)
     if (problem) return res.status(400).json({ success: false, message: problem })

@@ -164,7 +164,7 @@ export default function Home() {
               <a href={site.social.youtube} className="btn btn--primary" target="_blank" rel="noopener noreferrer">
                 Watch on YouTube <ArrowRight width={18} height={18} />
               </a>
-              <Link to="/contact#message" className="podcast-feature__ask">
+              <Link to="/contact" className="podcast-feature__ask">
                 Send your question for the next episode
               </Link>
             </div>
@@ -323,7 +323,7 @@ export default function Home() {
               <button className="btn btn--outline-light btn--lg" onClick={() => openLead('home-cta')}>
                 <Phone /> Get updates
               </button>
-              <Link to="/contact#message" className="cta-band__ask">
+              <Link to="/contact" className="cta-band__ask">
                 <Mail width={18} height={18} /> Send your question
               </Link>
             </div>
