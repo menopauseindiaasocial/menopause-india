@@ -40,7 +40,7 @@ export default function GuideModal({ guide, onClose }) {
   }, [onClose])
 
   const handleDownload = useCallback(() => {
-    track('resource_download', { title: guide.title, slug: guide.slug })
+    track('resource_download', { title: guide.title, slug: guide.slug, file_name: guide.file })
   }, [guide])
 
   return (
@@ -64,7 +64,7 @@ export default function GuideModal({ guide, onClose }) {
                 Share your details and we’ll open your free copy of “{guide.title}”.
                 You’ll also get helpful menopause resources from us. You can opt out anytime.
               </p>
-              <PhoneForm source={`learn-guide:${guide.slug}`} compact guide onDone={() => setDone(true)} />
+              <PhoneForm source={`learn-guide:${guide.slug}`} compact guide guideSlug={guide.slug} onDone={() => setDone(true)} />
             </>
           ) : (
             <div className="guide-ready" role="status">

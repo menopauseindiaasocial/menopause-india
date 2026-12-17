@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { articles } from '../content/articles'
-import { episodes, site } from '../site.config'
+import { site } from '../site.config'
+import { latestEpisode } from '../content/episodes'
 import { bookSize, bookTone } from '../lib/books'
 import Seo from '../components/Seo'
 import Brandmark from '../components/Brandmark'
@@ -193,12 +194,7 @@ export default function About() {
       </Reveal>
 
       <Reveal delay={80}>
-        <a
-          href={`https://www.youtube.com/watch?v=${episodes[0].youtubeId}`}
-          target="_blank"
-          rel="noreferrer"
-          className="do__card"
-        >
+        <Link to={`/podcast/${latestEpisode.slug}`} className="do__card">
           <div className="do__visual do__visual--listen" aria-hidden="true">
             <span className="do__play" />
             <span className="do__wave">
@@ -214,7 +210,7 @@ export default function About() {
           <span className="link-arrow">
             Watch the latest episode <ArrowRight width={16} height={16} />
           </span>
-        </a>
+        </Link>
       </Reveal>
 
       <Reveal delay={160}>

@@ -1,0 +1,126 @@
+// Tests for the production /api/contact (Resend email + Google Sheet). Run: npm test
+// Both destinations are reached through fetch (the Resend SDK uses it too), so a fake fetch records every
+// call and nothing leaves the machine.
+import { test, beforeEach } from 'node:test'
+import assert from 'node:assert/strict'
+
+process.env.RESEND_API_KEY = 're_test_key'
+process.env.FORMS_SHEET_URL = 'https://script.google.com/macros/s/TEST/exec'
+process.env.VERCEL_ENV = 'production'
+const { default: handler } = await import('../api/contact.js')
+
+let calls = []
+let behave = {}
+globalThis.fetch = async (url, init = {}) => {
+  url = String(url)
+  const isSheet = url.includes('script.google.com')
+  let body = init.body
+  try { body = JSON.parse(init.body) } catch { /* keep text */ }
+  const headers = Object.fromEntries(new Headers(init.headers || {}).entries())
+  calls.push({ to: isSheet ? 'sheet' : 'resend', body, headers })
+  const status = (isSheet ? behave.sheet : behave.resend) ?? 200
+  const json = isSheet ? 'ok' : status < 300 ? JSON.stringify({ id: 'email_1' }) : JSON.stringify({ name: 'error', message: 'fail', statusCode: status })
+  return new Response(json, { status, headers: { 'content-type': isSheet ? 'text/plain' : 'application/json' } })
+}
+
+const ORIGIN = 'https://www.themenopauseindia.com'
+let n = 0
+const id = () => `0f8fad5b-d9cb-469f-a165-7086772${String(80000 + ++n)}`
+const lead = (over = {}) => ({
+  type: 'phone', name: 'Test', phone: '+91 9876543210', email: 'test@example.org', consent: 'yes', updates: 'no',
+  source: 'learn-guide:menopause-101-starter-guide', guide: 'yes', region: 'india', page: '/learn',
+  submissionId: id(), elapsedMs: 9000, mi_hp: '', ...over,
+})
+let ip = 0
+async function post(body, { origin = ORIGIN, method = 'POST', fixedIp } = {}) {
+  const res = { code: 0, body: null, status(c) { this.code = c; return this }, json(b) { this.body = b; return this } }
+  const errors = console.error
+  console.error = () => {}
+  try {
+    await handler({ method, headers: { origin, 'x-forwarded-for': fixedIp || `203.0.113.${++ip % 250}` }, body }, res)
+  } finally {
+    console.error = errors
+  }
+  return res
+}
+beforeEach(() => { calls = []; behave = {} })
+
+test('GET → 405, unchanged contract', async () => {
+  const r = await post(undefined, { method: 'GET' })
+  assert.equal(r.code, 405)
+  assert.deepEqual(r.body, { success: false, message: 'Method not allowed' })
+})
+
+test('Indian guide lead → Sheet row + Resend email to the existing recipient, idempotency key set', async () => {
+  const body = lead()
+  const r = await post(body)
+  assert.equal(r.code, 200)
+  const sheet = calls.find((c) => c.to === 'sheet')
+  const mail = calls.find((c) => c.to === 'resend')
+  assert.equal(sheet.body.email, 'test@example.org')
+  assert.equal(sheet.body.submissionId, body.submissionId)
+  assert.equal(sheet.body.mi_hp, undefined)
+  assert.deepEqual(mail.body.to, ['menopauseindiaasocial@gmail.com'])
+  assert.equal(mail.body.from, 'Menopause India <contact@themenopauseindia.com>')
+  assert.equal(mail.headers['idempotency-key'], `lead-${body.submissionId}`)
+})
+
+test('International guide lead with email only → accepted', async () => {
+  const r = await post(lead({ phone: '', region: 'international' }))
+  assert.equal(r.code, 200)
+  assert.match(calls.find((c) => c.to === 'resend').body.text, /Region: Outside India/)
+})
+
+test('Indian lead without phone → 400 (unchanged rule)', async () => {
+  const r = await post(lead({ phone: '' }))
+  assert.equal(r.code, 400)
+  assert.equal(calls.length, 0)
+})
+
+test('Newsletter → delivered with the newsletter subject', async () => {
+  const r = await post({ type: 'newsletter', email: 'reader@example.org', consent: 'yes', source: 'footer', submissionId: id(), elapsedMs: 4000 })
+  assert.equal(r.code, 200)
+  assert.match(calls.find((c) => c.to === 'resend').body.subject, /Newsletter/)
+})
+
+test('Invalid email / missing consent → 400, nothing delivered', async () => {
+  for (const bad of [{ email: 'nope' }, { consent: 'no' }]) {
+    const r = await post(lead(bad))
+    assert.equal(r.code, 400)
+  }
+  assert.equal(calls.length, 0)
+})
+
+test('Honeypot → silent 200, nothing delivered; bot-speed submit → 400', async () => {
+  assert.equal((await post(lead({ mi_hp: 'x' }))).code, 200)
+  assert.equal((await post(lead({ elapsedMs: 200 }))).code, 400)
+  assert.equal(calls.length, 0)
+})
+
+test('Foreign origin → 403', async () => {
+  assert.equal((await post(lead(), { origin: 'https://evil.example' })).code, 403)
+  assert.equal(calls.length, 0)
+})
+
+test('Rate limit: 11th attempt from one IP in 10 minutes → 429', async () => {
+  let r
+  for (let i = 0; i < 11; i++) r = await post(lead(), { fixedIp: '198.51.100.9' })
+  assert.equal(r.code, 429)
+})
+
+test('One destination down → still 200 (original behaviour); both down → 500', async () => {
+  behave = { resend: 500 }
+  assert.equal((await post(lead())).code, 200)
+  behave = { resend: 500, sheet: 500 }
+  const r = await post(lead())
+  assert.equal(r.code, 500)
+  assert.equal(r.body.success, false)
+})
+
+test('A retry reuses the same idempotency key, so Resend sends one email', async () => {
+  const body = lead()
+  await post(body)
+  await post(body)
+  const keys = calls.filter((c) => c.to === 'resend').map((c) => c.headers['idempotency-key'])
+  assert.deepEqual(new Set(keys), new Set([`lead-${body.submissionId}`]))
+})

@@ -1243,7 +1243,7 @@ export const blogs = [
       { type: "p", text: "Good nutrition isn't a promise to look younger. It's a way to care for yourself through the years ahead." },
     ],
     references: [
-      { label: "ICMR-National Institute of Nutrition, Dietary Guidelines for Indians (2024)", url: "https://www.nin.res.in/dietaryguidelines/pdfjs/locale/DGI24thJune2024fin.pdf" },
+      { label: "ICMR-National Institute of Nutrition, Dietary Guidelines for Indians (2024)", url: "https://www.nin.res.in/dietaryguidelines/index.html" },
       { label: "American Academy of Dermatology, Hair Loss: Tips for Managing", url: "https://www.aad.org/public/diseases/hair-loss/treatment/tips" },
       { label: "American Academy of Dermatology, Hair Loss: Diagnosis and Treatment", url: "https://www.aad.org/public/diseases/hair-loss/treatment/diagnosis-treat" },
       { label: "NIH Office of Dietary Supplements, Vitamin C: Health Professional Fact Sheet", url: "https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/" },

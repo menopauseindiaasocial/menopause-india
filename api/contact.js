@@ -4,15 +4,37 @@ const isEmail = (value) =>
   typeof value === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())
 
 // What each form must send. The newsletter form only has an email, so it
-// cannot share the lead-form rules.
+// cannot share the lead-form rules. Visitors outside India (region "international")
+// may leave the phone blank: email is enough to get a guide.
 function validate(type, body) {
   if (!isEmail(body.email)) return 'Please enter a valid email address.'
   if (type === 'newsletter') return null
-  if (!body.phone || body.consent !== 'yes') {
+  const phoneOptional = body.region === 'international'
+  if ((!body.phone && !phoneOptional) || body.consent !== 'yes') {
     return 'Please provide your phone, email, and consent.'
   }
   return null
 }
+
+// Spam and abuse checks. No database: the rate limit is per warm instance, and duplicate
+// submissions are stopped across instances by the Resend idempotency key (below) and by
+// the Sheet script ignoring a submissionId it already has (docs/google-sheets-leads.gs).
+const SITE_ORIGINS = ['https://www.themenopauseindia.com', 'https://themenopauseindia.com']
+function originAllowed(headers) {
+  const origin = headers.origin || ''
+  const own = [process.env.VERCEL_URL, process.env.VERCEL_BRANCH_URL].filter(Boolean).map((h) => `https://${h}`)
+  if (process.env.VERCEL_ENV !== 'production' && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) return true
+  return SITE_ORIGINS.includes(origin) || own.includes(origin)
+}
+const hits = new Map()
+function rateLimited(ip, now = Date.now()) {
+  const recent = (hits.get(ip) || []).filter((t) => now - t < 10 * 60 * 1000)
+  recent.push(now)
+  hits.set(ip, recent)
+  if (hits.size > 5000) hits.delete(hits.keys().next().value)
+  return recent.length > 10
+}
+const clean = (v, max = 200) => (typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max) : v)
 
 // Appends the submission as a row in the Google Sheet (see docs/google-sheets-leads.gs).
 async function saveToSheet(payload) {
@@ -45,6 +67,7 @@ New website submission received (${type}).
 Name: ${body.name || 'Not provided'}
 Mobile: ${body.phone || 'Not provided'}
 Email: ${body.email}
+Region: ${body.region === 'international' ? 'Outside India' : 'India'}
 WhatsApp: ${body.whatsapp || 'Not provided'}
 Message: ${body.message || 'Not provided'}
 Contact consent: ${body.consent || 'Not provided'}
@@ -54,7 +77,7 @@ Guide requested: ${body.guide || 'no'}
 Page: ${body.page || 'Not provided'}
 Submitted at: ${body.submittedAt || 'Not provided'}
       `,
-  })
+  }, body.submissionId ? { idempotencyKey: `lead-${body.submissionId}` } : undefined)
   if (error) throw new Error(error.message || 'Resend error')
   return true
 }
@@ -65,12 +88,27 @@ export default async function handler(req, res) {
   }
 
   try {
-    const body = typeof req.body === 'string' ? JSON.parse(req.body) : req.body || {}
+    if (!originAllowed(req.headers)) return res.status(403).json({ success: false, message: 'Forbidden' })
+    const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown'
+    if (rateLimited(ip)) {
+      return res.status(429).json({ success: false, message: 'Too many attempts. Please try again in a few minutes.' })
+    }
+
+    const raw = typeof req.body === 'string' ? JSON.parse(req.body) : req.body || {}
+    const body = Object.fromEntries(Object.entries(raw).map(([k, v]) => [k, clean(v)]))
     const type = body.type === 'newsletter' ? 'newsletter' : 'phone'
+
+    // Hidden honeypot field (people never fill it): answer success, deliver nothing.
+    if (body.mi_hp) return res.status(200).json({ success: true })
+    if (typeof body.elapsedMs === 'number' && body.elapsedMs >= 0 && body.elapsedMs < 1500) {
+      return res.status(400).json({ success: false, message: 'That was quick! Please wait a moment and try again.' })
+    }
 
     const problem = validate(type, body)
     if (problem) return res.status(400).json({ success: false, message: problem })
 
+    delete body.mi_hp
+    delete body.elapsedMs
     const payload = { ...body, type, submittedAt: body.submittedAt || new Date().toISOString() }
 
     // Save to the sheet and send the email independently, so one failing

@@ -2,8 +2,12 @@ import { Fragment, useMemo } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { blogs, getBlog, blogReadingTime } from '../content/blogs'
 import { site } from '../site.config'
-import Seo from '../components/Seo'
-import Brandmark from '../components/Brandmark'
+import Seo, { authorshipSchema, breadcrumbSchema, organizationSchema } from '../components/Seo'
+import Byline from '../components/Byline'
+import RelatedContent from '../components/RelatedContent'
+import { relatedForBlog } from '../content/related'
+import { getEpisode } from '../content/episodes'
+import { ShareButtons } from './Article'
 import Disclaimer from '../components/Disclaimer'
 import NewsletterForm from '../components/NewsletterForm'
 import NotFound from './NotFound'
@@ -53,22 +57,33 @@ export default function BlogPost() {
   const others = blogs.filter((b) => b.slug !== post.slug)
   let h2Count = 0
 
+  const related = relatedForBlog(post.slug)
+  const source = post.basedOn && getEpisode(post.basedOn)
+
   const jsonLd = [
+    organizationSchema,
     {
-      '@context': 'https://schema.org',
       '@type': 'BlogPosting',
-      headline: post.title,
+      '@id': `${url}#article`,
+      headline: post.seoTitle || post.title,
       description: post.excerpt,
       articleSection: post.category,
-      keywords: post.keywords.join(', '),
+      keywords: post.keywords?.join(', '),
+      inLanguage: 'en-IN',
       mainEntityOfPage: url,
-      author: { '@type': 'Organization', name: site.name },
-      publisher: { '@type': 'Organization', name: site.name, logo: { '@type': 'ImageObject', url: `${site.url}/brand/brandmark.png` } },
+      image: `${site.url}${site.ogImage}`,
+      publisher: { '@id': `${site.url}/#organization` },
+      ...authorshipSchema(post),
+      ...(post.references?.length && { citation: post.references.map((r) => ({ '@type': 'CreativeWork', name: r.label, url: r.url })) }),
     },
+    breadcrumbSchema([
+      { name: 'Home', path: '/' },
+      { name: 'Blogs', path: '/blogs' },
+      { name: post.title, path: `/blogs/${post.slug}` },
+    ]),
   ]
   if (faqs.length) {
     jsonLd.push({
-      '@context': 'https://schema.org',
       '@type': 'FAQPage',
       mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
     })
@@ -76,7 +91,14 @@ export default function BlogPost() {
 
   return (
     <>
-      <Seo title={post.seoTitle} description={post.excerpt} path={`/blogs/${post.slug}`} type="article" jsonLd={jsonLd} />
+      <Seo
+        title={post.seoTitle}
+        description={post.excerpt}
+        path={`/blogs/${post.slug}`}
+        type="article"
+        article={{ publishedTime: post.datePublished, modifiedTime: post.dateModified, section: post.category, author: post.author?.name }}
+        jsonLd={jsonLd}
+      />
 
       <article className="read" key={post.slug}>
         <header className="read__hero">
@@ -91,10 +113,14 @@ export default function BlogPost() {
               </p>
               <h1 className="read__title">{post.title}</h1>
               <p className="read__excerpt">{post.excerpt}</p>
-              <p className="read__byline">
-                <Brandmark className="read__byline-mark" />
-                By the {site.name} team
-              </p>
+              <Byline entry={post} />
+              {source && (
+                <p className="read__source">
+                  Draws on our podcast conversation with{' '}
+                  {source.guests.map((g) => (g.credentials ? `${g.name}, ${g.credentials}` : g.name)).join(' and ')}.{' '}
+                  <Link to={`/podcast/${source.slug}`}>Watch the episode</Link>
+                </p>
+              )}
             </div>
           </div>
         </header>
@@ -148,6 +174,13 @@ export default function BlogPost() {
                 </section>
               )}
             </div>
+
+            <div className="read__share">
+              <span>Know someone who’d find this useful?</span>
+              <ShareButtons article={post} url={url} />
+            </div>
+
+            <RelatedContent learn={related.learn} episodes={related.episodes} guides={related.guides} />
 
             <Disclaimer className="disclaimer--boxed" />
           </div>

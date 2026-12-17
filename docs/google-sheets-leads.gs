@@ -1,19 +1,50 @@
 /**
- * Free lead capture into a Google Sheet.
+ * Free lead capture into a Google Sheet (the site's original lead destination).
  *
- * 1. Create a Google Sheet. Extensions > Apps Script. Paste this file.
- * 2. Deploy > New deployment > Web app.
- *    Execute as: Me. Who has access: Anyone.
- * 3. Copy the web app URL into VITE_FORMS_ENDPOINT in .env and rebuild.
+ * Version 2, compatible with version 1:
+ *  - Same tabs (one per form type: "phone", "newsletter") and the same first 10 columns, so existing
+ *    rows, formulas and filters keep working.
+ *  - New columns (source, region, submissionId, leadType) are appended to the right of the header
+ *    the first time a lead arrives; nothing is moved or deleted.
+ *  - A retry of the same submission (same submissionId) is ignored, so a lead is never added twice.
  *
- * Each form type (phone, newsletter, contact) gets its own tab.
+ * Setup / update (client action, in the Google account that owns the leads Sheet):
+ * 1. Open the leads Sheet → Extensions → Apps Script. Replace the code with this file and Save.
+ * 2. Deploy → Manage deployments → edit the existing Web app deployment → Version: New version → Deploy.
+ *    Editing the existing deployment keeps the same web app URL, so nothing else changes.
+ *    (First-time setup instead: Deploy → New deployment → Web app, Execute as: Me, Who has access: Anyone.)
+ * 3. The web app URL goes in the Vercel environment variable FORMS_SHEET_URL (server-side only;
+ *    it is never sent to the browser).
  */
+var BASE_COLUMNS = ['submittedAt', 'name', 'phone', 'email', 'whatsapp', 'consent', 'updates', 'guide', 'message', 'page'];
+var NEW_COLUMNS = ['source', 'region', 'submissionId', 'leadType'];
+
 function doPost(e) {
-  var data = JSON.parse(e.postData.contents);
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var sheet = ss.getSheetByName(data.type) || ss.insertSheet(data.type);
-  var columns = ['submittedAt', 'name', 'phone', 'email', 'whatsapp', 'consent', 'updates', 'guide', 'message', 'page'];
-  if (sheet.getLastRow() === 0) sheet.appendRow(columns);
-  sheet.appendRow(columns.map(function (c) { return data[c] === undefined ? '' : String(data[c]); }));
-  return ContentService.createTextOutput('ok');
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var data = JSON.parse(e.postData.contents);
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sheet = ss.getSheetByName(data.type) || ss.insertSheet(data.type);
+
+    if (sheet.getLastRow() === 0) sheet.appendRow(BASE_COLUMNS.concat(NEW_COLUMNS));
+    var header = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+    NEW_COLUMNS.forEach(function (c) {
+      if (header.indexOf(c) === -1) {
+        sheet.getRange(1, header.length + 1).setValue(c);
+        header.push(c);
+      }
+    });
+
+    var idCol = header.indexOf('submissionId') + 1;
+    if (data.submissionId && sheet.getLastRow() > 1) {
+      var found = sheet.getRange(2, idCol, sheet.getLastRow() - 1, 1).createTextFinder(String(data.submissionId)).matchEntireCell(true).findNext();
+      if (found) return ContentService.createTextOutput('duplicate');
+    }
+
+    sheet.appendRow(header.map(function (c) { return data[c] === undefined || data[c] === null ? '' : String(data[c]); }));
+    return ContentService.createTextOutput('ok');
+  } finally {
+    lock.releaseLock();
+  }
 }

@@ -4,7 +4,10 @@ import { articles, getArticle, readingTime } from '../content/articles'
 import { site } from '../site.config'
 import { track } from '../lib/analytics'
 import { bookSize, bookTone } from '../lib/books'
-import Seo from '../components/Seo'
+import Seo, { authorshipSchema, breadcrumbSchema, organizationSchema } from '../components/Seo'
+import Byline from '../components/Byline'
+import RelatedContent from '../components/RelatedContent'
+import { deeperForArticle, relatedForArticle } from '../content/related'
 import Brandmark from '../components/Brandmark'
 import ArticleCover from '../components/ArticleCover'
 import Disclaimer from '../components/Disclaimer'
@@ -60,17 +63,41 @@ function BookCover({ article, index }) {
   )
 }
 
-function ShareButtons({ article, url, compact = false }) {
+// Clipboard API needs a secure context and permission; fall back to a hidden textarea for older
+// in-app browsers (e.g. some WhatsApp/Instagram webviews) where navigator.clipboard is missing.
+export async function copyText(text) {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text)
+      return true
+    }
+  } catch {
+    /* fall through to the legacy method */
+  }
+  try {
+    const el = document.createElement('textarea')
+    el.value = text
+    el.setAttribute('readonly', '')
+    el.style.position = 'fixed'
+    el.style.opacity = '0'
+    document.body.appendChild(el)
+    el.select()
+    const ok = document.execCommand('copy')
+    el.remove()
+    return ok
+  } catch {
+    return false
+  }
+}
+
+export function ShareButtons({ article, url, compact = false }) {
   const [copied, setCopied] = useState(false)
 
   async function copyLink() {
-    try {
-      await navigator.clipboard.writeText(url)
+    if (await copyText(url)) {
       setCopied(true)
       track('share', { method: 'copy_link', item_id: article.slug })
       setTimeout(() => setCopied(false), 2000)
-    } catch {
-      /* clipboard unavailable */
     }
   }
 
@@ -169,6 +196,8 @@ export default function Article() {
   const url = `${site.url}/learn/${article.slug}`
   const next = articles[(index + 1) % articles.length]
   const others = articles.map((a, i) => ({ a, i })).filter(({ a }) => a.slug !== article.slug && a.slug !== next.slug)
+  const related = relatedForArticle(article.slug)
+  const deeper = deeperForArticle(article.slug)
   let h2Count = 0
 
   return (
@@ -178,16 +207,27 @@ export default function Article() {
         description={article.excerpt}
         path={`/learn/${article.slug}`}
         type="article"
-        jsonLd={{
-          '@context': 'https://schema.org',
-          '@type': 'Article',
-          headline: article.title,
-          description: article.excerpt,
-          articleSection: article.category,
-          mainEntityOfPage: url,
-          author: { '@type': 'Organization', name: site.name },
-          publisher: { '@type': 'Organization', name: site.name, logo: { '@type': 'ImageObject', url: `${site.url}/brand/brandmark.png` } },
-        }}
+        article={{ publishedTime: article.datePublished, modifiedTime: article.dateModified, section: article.category, author: article.author?.name }}
+        jsonLd={[
+          organizationSchema,
+          {
+            '@type': 'Article',
+            '@id': `${url}#article`,
+            headline: article.title,
+            description: article.excerpt,
+            articleSection: article.category,
+            inLanguage: 'en-IN',
+            mainEntityOfPage: url,
+            image: `${site.url}${site.ogImage}`,
+            publisher: { '@id': `${site.url}/#organization` },
+            ...authorshipSchema(article),
+          },
+          breadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Learn', path: '/learn' },
+            { name: article.title, path: `/learn/${article.slug}` },
+          ]),
+        ]}
       />
 
       <div className="read-progress" aria-hidden="true">
@@ -210,10 +250,7 @@ export default function Article() {
               </p>
               <h1 className="read__title">{article.title}</h1>
               <p className="read__excerpt">{article.excerpt}</p>
-              <p className="read__byline">
-                <Brandmark className="read__byline-mark" />
-                By the {site.name} team
-              </p>
+              <Byline entry={article} />
             </div>
             <BookCover article={article} index={index} />
           </div>
@@ -244,12 +281,26 @@ export default function Article() {
               ))}
             </div>
 
+            {deeper && (
+              <aside className="note read__deeper">
+                <Brandmark className="note__mark" />
+                <div>
+                  <p className="note__label">Want the detailed version?</p>
+                  <p>
+                    <Link to={`/blogs/${deeper.slug}`}>{deeper.title}</Link>
+                  </p>
+                </div>
+              </aside>
+            )}
+
             <Feedback slug={article.slug} />
 
             <div className="read__share">
               <span>Know someone who’d find this useful?</span>
               <ShareButtons article={article} url={url} />
             </div>
+
+            <RelatedContent blogs={related.blogs} episodes={related.episodes} guides={related.guides} />
 
             <Disclaimer className="disclaimer--boxed" />
           </div>
@@ -292,7 +343,6 @@ export default function Article() {
                     className={`book ${bookTone(i)}`}
                     style={{ '--w': `${size.w}px`, '--g': size.w, '--h': `${size.h}px` }}
                     title={a.title}
-                    aria-label={a.title}
                   >
                     <span className="book__num">{pad(i + 1)}</span>
                     <span className="book__title">{a.short || a.title}</span>

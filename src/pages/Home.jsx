@@ -1,7 +1,8 @@
 import { Fragment } from 'react'
 import { Link } from 'react-router-dom'
 import { site } from '../site.config'
-import Seo from '../components/Seo'
+import Seo, { organizationSchema } from '../components/Seo'
+import { latestEpisode } from '../content/episodes'
 import Brandmark from '../components/Brandmark'
 import Reveal from '../components/Reveal'
 import YouTubeEmbed from '../components/YouTubeEmbed'
@@ -37,10 +38,11 @@ const familiar = [
   { icon: 'dismissed', title: 'Told it’s “just your age”', text: 'Hearing “it’s stress” or “it’s all in your head” when you know something has changed.' },
 ]
 
+// Each stage opens the most relevant read for that stage.
 const stages = [
-  { name: 'Perimenopause', text: 'The years before your periods stop, when symptoms often begin.' },
-  { name: 'Menopause', text: 'When you’ve gone 12 months without a period.', milestone: true },
-  { name: 'Postmenopause', text: 'Life after, when bone and heart health matter more.' },
+  { name: 'Perimenopause', text: 'The years before your periods stop, when symptoms often begin.', to: '/blogs/signs-of-perimenopause-after-40' },
+  { name: 'Menopause', text: 'When you’ve gone 12 months without a period.', milestone: true, to: '/blogs/perimenopause-vs-menopause' },
+  { name: 'Postmenopause', text: 'Life after, when bone and heart health matter more.', to: '/learn/perimenopause-menopause-postmenopause#postmenopause-the-years-after' },
 ]
 
 export default function Home() {
@@ -49,7 +51,20 @@ export default function Home() {
 
   return (
     <>
-      <Seo path="/" />
+      <Seo
+        path="/"
+        jsonLd={[
+          organizationSchema,
+          {
+            '@type': 'WebSite',
+            '@id': `${site.url}/#website`,
+            url: `${site.url}/`,
+            name: site.name,
+            inLanguage: 'en-IN',
+            publisher: { '@id': `${site.url}/#organization` },
+          },
+        ]}
+      />
 
       {/* Hero */}
       <section className="hero">
@@ -77,14 +92,9 @@ export default function Home() {
                 Start learning <ArrowRight />
               </Link>
 
-              <a
-                className="btn btn--ghost btn--lg"
-                href={`https://www.youtube.com/watch?v=${latest.youtubeId}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <Link className="btn btn--ghost btn--lg" to={`/podcast/${latestEpisode.slug}`}>
                 ▶ Watch the podcast
-              </a>
+              </Link>
             </div>
             <p className="hero__tagline">{site.tagline}</p>
           </div>
@@ -178,13 +188,7 @@ export default function Home() {
                 {more.length > 0 && (
                   <div className="episode-strip">
                     {more.slice(0, 3).map((ep) => (
-                      <a
-                        key={ep.youtubeId}
-                        className="episode-mini"
-                        href={`https://www.youtube.com/watch?v=${ep.youtubeId}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
+                      <Link key={ep.youtubeId} className="episode-mini" to={`/podcast/${ep.slug}`}>
                         <span className="episode-mini__thumb">
                           <img src={`https://i.ytimg.com/vi/${ep.youtubeId}/mqdefault.jpg`} alt="" loading="lazy" />
                           <Play width={18} height={18} />
@@ -192,10 +196,10 @@ export default function Home() {
                         <span className="episode-mini__title">{ep.title}</span>
                         {ep.published && (
                           <time className="episode-mini__date" dateTime={ep.published}>
-                            {new Date(ep.published).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
+                            {new Date(`${ep.published}T00:00:00Z`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}
                           </time>
                         )}
-                      </a>
+                      </Link>
                     ))}
                   </div>
                 )}
@@ -263,7 +267,7 @@ export default function Home() {
                   {stages.map((st, i) => (
                     <Fragment key={st.name}>
                       {i > 0 && <span className="home-journey-step__arrow" aria-hidden="true">→</span>}
-                      <Link to="/learn" className={`home-journey-step${st.milestone ? ' home-journey-step--milestone' : ''}`}>
+                      <Link to={st.to} className={`home-journey-step${st.milestone ? ' home-journey-step--milestone' : ''}`}>
                         <span className="home-journey-step__head">
                           <span className="home-journey-step__num">0{i + 1}</span>
                           <span>{st.name}</span>

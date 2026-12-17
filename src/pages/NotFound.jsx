@@ -5,8 +5,7 @@ import Brandmark from '../components/Brandmark'
 export default function NotFound() {
   return (
     <section className="not-found">
-      <Seo title="Page not found" />
-      <meta name="robots" content="noindex" />
+      <Seo title="Page not found" description="This page doesn’t exist on Menopause India." noindex />
       <div className="container not-found__inner">
         <Brandmark className="not-found__mark" />
         <h1>We couldn’t find that page.</h1>

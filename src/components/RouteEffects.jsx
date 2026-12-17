@@ -1,8 +1,9 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
-import { trackPageView } from '../lib/analytics'
 
-// Scrolls to top (or to #section) and records a GA page view on every route change.
+// Scrolls to top (or to #section) on every route change.
+// Page views are NOT sent from here: GA4 enhanced measurement already records one page_view per
+// history change, and sending another from the app double-counted every page (see docs/analytics-validation-report.md).
 export default function RouteEffects() {
   const { pathname, hash } = useLocation()
   useEffect(() => {
@@ -10,9 +11,6 @@ export default function RouteEffects() {
     const target = hash && document.getElementById(hash.slice(1))
     if (target) setTimeout(() => target.scrollIntoView({ block: 'start' }), 60)
     else window.scrollTo(0, 0)
-    // Wait a tick so the new page's <title> is in place.
-    const t = setTimeout(() => trackPageView(pathname), 50)
-    return () => clearTimeout(t)
-  }, [pathname])
+  }, [pathname, hash])
   return null
 }

@@ -5,6 +5,9 @@ import { track } from '../lib/analytics'
 import Brandmark from './Brandmark'
 import PhoneForm, { LEAD_KEY } from './PhoneForm'
 import { Close } from './Icons'
+import { getGuide } from '../content/guides'
+
+const starterGuide = getGuide('menopause-101-starter-guide')
 
 // The popup opens automatically only on the home page, once per visit, when the visitor has
 // scrolled halfway down the page. Dismissing it ("Maybe later",
@@ -123,7 +126,7 @@ function Modal({ onClose, source }) {
           <p className="modal__lead">
             Get our FREE Menopause Starter Guide to understand what may be happening in your body, what to look out for and what you can do next. Plus, discover our latest expert podcast episode.
           </p>
-          <PhoneForm source={source} compact guide onDone={() => { doneRef.current = true; setDone(true) }} />
+          <PhoneForm source={source} compact guide guideSlug={starterGuide.slug} guideFile={starterGuide.file} onDone={() => { doneRef.current = true; setDone(true) }} />
           <button className="modal__later" onClick={dismiss}>{done ? 'Close' : 'Maybe later'}</button>
         </div>
       </div>

@@ -1,23 +1,40 @@
-import { useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { isEmail, submitForm } from '../lib/forms'
+import { newSubmissionId } from '../lib/analytics'
 
 export default function NewsletterForm({ source = 'newsletter', dark = false }) {
   const id = useId()
   const [email, setEmail] = useState('')
   const [status, setStatus] = useState('idle')
   const [error, setError] = useState('')
+  const inFlight = useRef(false)
+  const submissionId = useRef(null)
+  const honeypot = useRef(null)
+  const startedAt = useRef(0)
+  useEffect(() => {
+    startedAt.current = Date.now()
+  }, [])
 
   async function handleSubmit(e) {
     e.preventDefault()
+    if (inFlight.current) return
     if (!isEmail(email)) return setError('Please enter a valid email address.')
     setError('')
     setStatus('sending')
+    inFlight.current = true
+    submissionId.current ??= newSubmissionId()
     try {
-      await submitForm('newsletter', { email: email.trim(), consent: 'yes', source })
+      await submitForm(
+        'newsletter',
+        { email: email.trim(), consent: 'yes', source, mi_hp: honeypot.current?.value || '', elapsedMs: Date.now() - startedAt.current },
+        { leadType: 'newsletter', submissionId: submissionId.current, analytics: { source } },
+      )
       setStatus('done')
     } catch {
       setStatus('idle')
       setError('Something went wrong. Please try again.')
+    } finally {
+      inFlight.current = false
     }
   }
 
@@ -27,6 +44,7 @@ export default function NewsletterForm({ source = 'newsletter', dark = false }) 
 
   return (
     <form className={`newsletter ${dark ? 'newsletter--dark' : ''}`} onSubmit={handleSubmit} noValidate>
+      <input ref={honeypot} type="text" name="mi_hp" className="form__hp" tabIndex={-1} autoComplete="off" aria-hidden="true" defaultValue="" />
       <label htmlFor={`${id}-email`} className="sr-only">Email address</label>
       <div className="newsletter__row">
         <input

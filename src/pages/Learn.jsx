@@ -8,6 +8,7 @@ import Seo from '../components/Seo'
 import Reveal from '../components/Reveal'
 import Disclaimer from '../components/Disclaimer'
 import GuideModal from '../components/GuideModal'
+import { guides as resources } from '../content/guides'
 
 const stages = [
   {
@@ -40,29 +41,6 @@ const stages = [
   },
 ]
 
-const resources = [
-  {
-    slug: 'menopause-101-starter-guide',
-    title: 'Menopause 101: Starter Guide',
-    description:
-      'A simple guide for Indian women. Understand the changes, know your options and feel more prepared.',
-    file: '/guides/menopause-101-starter-guide.pdf',
-  },
-  {
-    slug: 'skin-and-hair-after-40',
-    title: 'Skin & Hair After 40',
-    description:
-      'A simple guide to looking after your skin and hair, with questions to take to your doctor.',
-    file: '/guides/skin-and-hair-after-40.pdf',
-  },
-  {
-    slug: 'hair-care-pyramid',
-    title: 'The Hair Care Pyramid',
-    description:
-      'A take-home guide for women 40+. Build a stronger hair routine from the foundations, not another bottle.',
-    file: '/guides/hair-care-pyramid.pdf',
-  },
-]
 
 function StageVisual({ type }) {
   if (type === 0) {
@@ -109,7 +87,7 @@ export default function Learn() {
   const requestGuide = (resource) => {
     // Visitors who have already shared their details can download straight away.
     if (getItem(LEAD_KEY) === 'submitted') {
-      track('resource_download', { title: resource.title, slug: resource.slug })
+      track('resource_download', { title: resource.title, slug: resource.slug, file_name: resource.file })
       window.open(resource.file, '_blank', 'noopener')
       return
     }
@@ -235,6 +213,11 @@ export default function Learn() {
                 <span className="resource-label">PDF GUIDE</span>
                 <h3>{resource.title}</h3>
                 <p>{resource.description}</p>
+                {resource.credit && (
+                  <Link to={`/podcast/${resource.credit.episode}`} className="resource-credit">
+                    {resource.credit.text}
+                  </Link>
+                )}
                 <button
                   type="button"
                   className="resource-download"

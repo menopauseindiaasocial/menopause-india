@@ -1,37 +1,11 @@
-import { useEffect, useState } from 'react'
-import { episodes as fallback } from '../site.config'
-import { getItem, setItem } from './storage'
+import { episodes } from '../content/episodes'
 
-const CACHE_KEY = 'mi_episodes'
+// Full-length podcast episodes, newest first, from src/content/episodes.js.
+// This used to read /api/episodes (YouTube's channel RSS feed). That feed mixes in Shorts, so the home
+// page's "latest episode" was often a short clip, and it now returns errors (YouTube answers 503).
+// Using the curated list keeps the button on a full interview and lets the episodes be prerendered.
+const list = episodes.map((e) => ({ ...e, published: e.datePublished }))
 
-function lastKnown() {
-  try {
-    const saved = JSON.parse(getItem(CACHE_KEY))
-    return Array.isArray(saved) && saved.length ? saved : fallback
-  } catch {
-    return fallback
-  }
-}
-
-// Newest episodes from /api/episodes (the YouTube feed). If the feed fails, keeps showing the
-// last episodes that loaded in this browser, then the list in site.config.js.
 export default function useEpisodes() {
-  const [episodes, setEpisodes] = useState(lastKnown)
-
-  useEffect(() => {
-    let cancelled = false
-    fetch('/api/episodes')
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => {
-        if (cancelled || !data?.episodes?.length) return
-        setEpisodes(data.episodes)
-        setItem(CACHE_KEY, JSON.stringify(data.episodes))
-      })
-      .catch(() => {})
-    return () => {
-      cancelled = true
-    }
-  }, [])
-
-  return episodes
+  return list
 }

@@ -7,7 +7,8 @@ React + Vite site with five pages: Home, About, Learn (with article pages), Podc
 ```bash
 npm install
 npm run dev      # http://localhost:5173
-npm run build    # outputs dist/ (also writes sitemap.xml and robots.txt)
+npm run build    # outputs dist/: prerendered HTML for every page, sitemap.xml and robots.txt
+npm test         # /api/contact tests
 npm run preview  # serve the built site locally
 ```
 
@@ -20,7 +21,7 @@ Copy `.env.example` to `.env` and fill in:
 | `VITE_SITE_URL` | The live domain. Used for canonical links, the sitemap and social previews. |
 | `VITE_GA_ID` | Google Analytics 4 measurement ID (`G-XXXX`). Page views, podcast plays, shares and form sign-ups are tracked. |
 | `VITE_GSC_VERIFICATION` | Google Search Console HTML-tag code. After verifying, submit `/sitemap.xml` in Search Console. |
-| `VITE_FORMS_ENDPOINT` | Where phone and newsletter submissions go. `docs/google-sheets-leads.gs` sets up a free Google Sheet in about 5 minutes. |
+| `FORMS_SHEET_URL`, `RESEND_API_KEY` | Server-side (Vercel) settings for `/api/contact`: the leads Google Sheet's Apps Script URL (`docs/google-sheets-leads.gs`) and the Resend key for lead emails. See `docs/website-handover.md`. |
 
 Rebuild after changing `.env`.
 

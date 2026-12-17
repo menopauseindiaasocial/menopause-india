@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { episodes, nav, site } from '../site.config'
+import { nav, site } from '../site.config'
 import NewsletterForm from './NewsletterForm'
 import Disclaimer from './Disclaimer'
 import { Instagram, YouTube } from './Icons'
@@ -39,7 +39,7 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href={`https://www.youtube.com/watch?v=${episodes[0].youtubeId}`} target="_blank" rel="noreferrer">
+                <a href={site.social.youtube} target="_blank" rel="noopener noreferrer">
                   <YouTube width={18} height={18} /> Podcast on YouTube
                 </a>
               </li>
@@ -49,7 +49,7 @@ export default function Footer() {
 
         <div className="footer__bottom">
           <Disclaimer />
-          <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+          <p suppressHydrationWarning>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
         </div>
       </div>
     </footer>
