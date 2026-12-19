@@ -60,7 +60,7 @@ scripts/prerender.mjs ──► dist/*.html, dist/404.html, dist/sitemap.xml, di
 |---|---|---|---|
 | `/` | 1 | `src/pages/Home.jsx` | component and content files |
 | `/about` | 1 | `src/pages/About.jsx` | component |
-| `/learn` | 1 | `src/pages/Learn.jsx` | component, `articles.js`, `guides.js`, `learnPaths.js` |
+| `/learn` | 1 | `src/pages/Learn.jsx` | component, `guides.js` (it does not list the Learn pages) |
 | `/learn/<slug>` | 7 | `src/pages/Article.jsx` | `src/content/articles.js` |
 | `/blogs` | 1 | `src/pages/Blogs.jsx` | `src/content/blogs.js` |
 | `/blogs/<slug>` | 12 | `src/pages/BlogPost.jsx` | `src/content/blogs.js` |

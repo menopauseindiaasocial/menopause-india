@@ -66,7 +66,7 @@ Content inside this shared repository needs a developer or owner to approve the 
 | `title` | The page heading and breadcrumb. |
 | `seoTitle` | The browser and search title. Must be unique. |
 | `excerpt` | Visible summary **and** meta description. Must be unique. |
-| `short` | Short label used on cards. |
+| `short` | Short label, kept for consistency; blog pages do not currently show it. |
 | `category` | One of `blogTopics` at the top of the file, or the topic filter will not show it. |
 | `keywords` | Array of strings. |
 | `body` | Array of blocks. Only `p`, `h2` and `h3`, each with `text`. Other types break the page. |
@@ -84,8 +84,9 @@ Content inside this shared repository needs a developer or owner to approve the 
    `category` (one of `categories` in the same file) and `body`. `featured: true` is optional.
 2. Body blocks: `p`, `h2` and `callout` take `text`; `ul` takes `items` (an array). There is no `h3`,
    and `**bold**` and Markdown links are **not** converted on Learn pages.
-3. Optionally add the slug to `src/content/learnPaths.js`, `learnDeeper` in `src/content/related.js`,
-   and `related.learn` on episodes.
+3. Link it, or nothing will point to it: add it to `blogLinks` or `learnDeeper` in
+   `src/content/related.js`, or to `related.learn` on an episode. The `/learn` page does **not** list
+   articles automatically.
 
 ### Add a podcast episode
 
@@ -103,9 +104,9 @@ Changing a slug changes a live URL: get developer approval, ask for a redirect i
 search the whole project for the old slug (`git grep "old-slug"`). It can appear in:
 
 * the content file that defines it;
-* `src/content/related.js`, `src/content/episodes.js` (`related`) and `src/content/learnPaths.js`;
+* `src/content/related.js` and `src/content/episodes.js` (`related`);
 * `src/content/guides.js` (episode credit);
-* links written inside body text, in `blogs.js`;
+* links written inside body text, and a blog's `basedOn` episode, in `blogs.js`;
 * fixed links in `src/pages/Home.jsx` and other page components;
 * the illustration key in `src/components/BlogArt.jsx`;
 * `docs/trackers/*.csv` (regenerate with `npm run trackers`, keeping any typed-in data first).

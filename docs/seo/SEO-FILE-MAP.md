@@ -20,7 +20,7 @@ Paths are from the repository root. Back to [README.md](README.md).
 | `src/content/articles.js` | 7 Learn pages: `slug`, `title`, `short`, `excerpt`, `category`, `body`; also the category list. |
 | `src/content/episodes.js` | 15 podcast episodes: `slug`, `youtubeId`, `title`, `youtubeTitle`, `datePublished`, `durationSeconds`, `topic`, `guests`, `summary`, `keyQuestions`, `chapters`, `transcript`, `related`. |
 | `src/content/guides.js` | 3 PDF guides: title, description, file path, episode credit. |
-| `src/content/learnPaths.js` | Text and article links for the interactive blocks on `/learn`. |
+| `src/content/learnPaths.js` | **Not used.** Nothing imports it, so editing it changes nothing on the site. |
 | `src/content/related.js` | Internal linking: blog → Learn and guides, Learn → detailed blog, and the "Keep exploring" lists. |
 | `src/pages/*.jsx` | Headings and copy that are not in `src/content/` are written directly in the page components. |
 
