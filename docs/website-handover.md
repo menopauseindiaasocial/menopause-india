@@ -1,6 +1,6 @@
 # The Menopause India website: handover
 
-For the client team and their SEO team. Repository `menopauseindiaasocial/menopause-india`, branch `fix/client-website-seo-audit`.
+For the client team and their SEO team. Repository `menopauseindiaasocial/menopause-india`, branch `main` (released 19 December 2026).
 
 ## What the release contains
 
@@ -80,8 +80,9 @@ Its destinations are unchanged:
 
 ## Release and rollback
 
-* Production deploys from `main`. Merging the release branch into `main` publishes it.
-* Previews build automatically from the branch.
+* Production deploys from `main`. Merging into `main` publishes the live site.
+* Other branches get preview deployments automatically.
 
 Rollback: Vercel → Deployments → previous production deployment → **Instant Rollback** (under a
-minute, no data affected). The pre-release production deployment is `dpl_AsvWvhowS7wRQsenAvUdkoxv3hWD` (commit `3fce08c`).
+minute, no data affected). The pre-release production deployment is `dpl_AsvWvhowS7wRQsenAvUdkoxv3hWD` (commit `3fce08c`). Rolling the
+website back does not roll back the Sheet script, which works with both the old and new website.

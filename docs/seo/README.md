@@ -12,25 +12,15 @@ for the incoming SEO team. It describes what exists. It contains no SEO strategy
 
 Also useful: [the release handover](../website-handover.md) (analytics events, lead delivery, rollback).
 
-## Check this first: which branch is live
+## Which branch is live
 
-These documents describe branch `fix/client-website-seo-audit`
-([pull request 1](https://github.com/menopauseindiaasocial/menopause-india/pull/1)). When they were
-written (19 December 2026) it had **not been merged**: `main`, and therefore the live site, was the
-older build without prerendering, per-page metadata, podcast pages or real 404s, and without these
-documents or `CLAUDE.md`.
+The release described here was published on 19 December 2026. `main` is the live site, and merging into
+it publishes to production. Clone and branch from `main`.
 
 ```bash
-git clone -b fix/client-website-seo-audit https://github.com/menopauseindiaasocial/menopause-india.git
+git clone https://github.com/menopauseindiaasocial/menopause-india.git
 cd menopause-india
-git fetch && git log --oneline origin/main -3
 ```
-
-> **Warning.** While the release is unmerged, any branch cut from it contains the whole release.
-> Merging such a branch into `main` would **publish the entire release** to the live site. See
-> [branches and pull requests](SEO-TEAM-GUIDE.md#4-make-a-change).
-
-If `main` contains `docs/seo/`, the release is merged: clone and branch from `main`.
 
 ## Architecture in brief
 

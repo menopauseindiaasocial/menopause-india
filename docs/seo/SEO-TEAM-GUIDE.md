@@ -8,14 +8,13 @@ You need Node.js 24 and Git. Cloning needs no account; pushing needs collaborato
 `menopauseindiaasocial/menopause-india`.
 
 ```bash
-git clone -b fix/client-website-seo-audit https://github.com/menopauseindiaasocial/menopause-india.git
+git clone https://github.com/menopauseindiaasocial/menopause-india.git
 cd menopause-india
 npm ci
 npm run build
 ```
 
-The `-b` option matters while the release is unmerged: the default branch does not have these
-documents. No `.env` file or production credential is needed to build, test or preview.
+No `.env` file or production credential is needed to build, test or preview.
 
 The repository is **public**. Do not commit keyword research, reports, Search Console exports, lead
 data, passwords or anything else the client would not want published.
@@ -36,21 +35,14 @@ Ask Claude to show the diff and the build result before you commit.
 
 ## 4. Make a change
 
-**First find out whether the release is merged:** `git fetch && git ls-tree origin/main docs/seo`.
-No output means it is not.
-
-| Release state | Branch from | Open the pull request into |
-|---|---|---|
-| Not merged | `origin/fix/client-website-seo-audit` | `fix/client-website-seo-audit`, **never `main`** |
-| Merged | `origin/main` | `main` |
+Branch from `main` and open the pull request into `main`.
 
 ```bash
 git fetch
-git checkout -b seo/<short-topic> --no-track origin/fix/client-website-seo-audit   # or origin/main once merged
+git checkout -b seo/<short-topic> --no-track origin/main
 ```
 
-> **Warning.** A branch cut from the unmerged release branch carries every release change. Merging it
-> into `main` **publishes the entire release**. Check the base branch of every pull request.
+> **Warning.** Merging into `main` publishes the live site. Merge only after review and approval.
 
 Then edit the files the [file map](SEO-FILE-MAP.md) points to, and keep each branch to SEO work only.
 Content inside this shared repository needs a developer or owner to approve the pull request.
@@ -139,7 +131,7 @@ creates a real Sheet row and email.
 
 ## 7. Release
 
-Open the pull request into the base branch from the table in section 4. **Merging into `main`
+Open the pull request into `main`. **Merging into `main`
 publishes to the live site.** The developer or site owner approves and merges. After release, check the changed URLs on the live domain.
 
 Rollback is a developer task: see [the release handover](../website-handover.md).
