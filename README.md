@@ -1,6 +1,6 @@
 # Menopause India website
 
-React + Vite site with five pages: Home, About, Learn (with article pages), Podcast and Contact.
+React + Vite site, prerendered to static HTML: Home, About, Learn, Blogs, Podcast (with episode pages) and Contact.
 
 ## Run it
 
@@ -14,24 +14,27 @@ npm run preview  # serve the built site locally
 
 ## Before going live
 
-Copy `.env.example` to `.env` and fill in:
+The site builds without any `.env` file: the live domain is the default, and Google Tag Manager
+(`GTM-MRN4WNCB`) is already in `index.html`. See `.env.example` for the variables.
 
-| Variable | What it does |
-|---|---|
-| `VITE_SITE_URL` | The live domain. Used for canonical links, the sitemap and social previews. |
-| `VITE_GA_ID` | Google Analytics 4 measurement ID (`G-XXXX`). Page views, podcast plays, shares and form sign-ups are tracked. |
-| `VITE_GSC_VERIFICATION` | Google Search Console HTML-tag code. After verifying, submit `/sitemap.xml` in Search Console. |
-| `FORMS_SHEET_URL`, `RESEND_API_KEY` | Server-side (Vercel) settings for `/api/contact`: the leads Google Sheet's Apps Script URL (`docs/google-sheets-leads.gs`) and the Resend key for lead emails. See `docs/website-handover.md`. |
+| Variable | Where | What it does |
+|---|---|---|
+| `RESEND_API_KEY` | Vercel (server only) | Lead emails from `/api/contact`. |
+| `FORMS_SHEET_URL` | Vercel (server only) | Apps Script URL of the leads Google Sheet (`docs/google-sheets-leads.gs`). |
+| `VITE_SITE_URL` | Build | Leave unset in production. Only for a staging domain. |
+| `VITE_GSC_VERIFICATION` | Build | Search Console HTML-tag code, if that verification method is used. |
+| `VITE_GA_ID` | Build | Leave unset. GA4 is loaded by Tag Manager, so setting it counts every hit twice. |
 
-Rebuild after changing `.env`.
+See `docs/website-handover.md` for lead delivery, release and rollback. Rebuild after changing `.env`.
 
 ## Editing content
 
-- **Podcast episodes:** the home page pulls the newest episodes from YouTube automatically (`api/episodes.js`, refreshed about once an hour on Vercel). Set `YOUTUBE_PLAYLIST_ID` in the Vercel project settings to show only the "Menopause India Podcast" playlist instead of the whole channel. `src/site.config.js` → `episodes` is the fallback if the feed can't be reached.
-- **Articles:** `src/content/articles.js`. Copy an existing article object and edit it. The sitemap updates on the next build.
+- **Podcast episodes:** add new full episodes to `src/content/episodes.js`. The home page, `/podcast` and the episode pages are built from that list.
+- **Blogs:** `src/content/blogs.js`. **Learn pages:** `src/content/articles.js`. Copy an existing object and edit it. The sitemap updates on the next build.
+- **Guides:** `src/content/guides.js`. **Related links:** `src/content/related.js`.
 - **Social links, tagline:** `src/site.config.js`.
 - **Colours and fonts:** `src/styles/global.css`, top of the file.
 
 ## Hosting
 
-Works on Vercel (`vercel.json`) or Netlify (`public/_redirects`) as-is. Both are set up so links like `/learn/...` load correctly on refresh.
+Works on Vercel (`vercel.json`) or Netlify (`public/_redirects`) as-is. Every page is a real HTML file, and unknown URLs return a 404.
