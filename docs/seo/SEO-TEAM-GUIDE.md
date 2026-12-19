@@ -84,9 +84,8 @@ Content inside this shared repository needs a developer or owner to approve the 
    `category` (one of `categories` in the same file) and `body`. `featured: true` is optional.
 2. Body blocks: `p`, `h2` and `callout` take `text`; `ul` takes `items` (an array). There is no `h3`,
    and `**bold**` and Markdown links are **not** converted on Learn pages.
-3. Link it, or nothing will point to it: add it to `blogLinks` or `learnDeeper` in
-   `src/content/related.js`, or to `related.learn` on an episode. The `/learn` page does **not** list
-   articles automatically.
+3. The `/learn` page lists it automatically. To link it from other pages, add it to `blogLinks` or
+   `learnDeeper` in `src/content/related.js`, or to `related.learn` on an episode.
 
 ### Add a podcast episode
 

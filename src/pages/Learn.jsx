@@ -8,6 +8,8 @@ import Seo from '../components/Seo'
 import Reveal from '../components/Reveal'
 import Disclaimer from '../components/Disclaimer'
 import GuideModal from '../components/GuideModal'
+import ArticleCard from '../components/ArticleCard'
+import { articles } from '../content/articles'
 import { guides as resources } from '../content/guides'
 
 const stages = [
@@ -191,6 +193,23 @@ export default function Learn() {
                   </div>
                 </div>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--cream" aria-labelledby="learn-articles-title">
+        <div className="container">
+          <Reveal>
+            <p className="eyebrow">SHORT READS</p>
+            <h2 className="section__title" id="learn-articles-title">Read about each topic.</h2>
+          </Reveal>
+
+          <div className="grid-3 learn-articles">
+            {articles.map((article) => (
+              <Reveal key={article.slug}>
+                <ArticleCard article={article} />
+              </Reveal>
             ))}
           </div>
         </div>
