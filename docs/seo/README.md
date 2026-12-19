@@ -17,14 +17,20 @@ Also useful: [the release handover](../website-handover.md) (analytics events, l
 These documents describe branch `fix/client-website-seo-audit`
 ([pull request 1](https://github.com/menopauseindiaasocial/menopause-india/pull/1)). When they were
 written (19 December 2026) it had **not been merged**: `main`, and therefore the live site, was the
-older build without prerendering, per-page metadata, podcast pages or real 404s.
+older build without prerendering, per-page metadata, podcast pages or real 404s, and without these
+documents or `CLAUDE.md`.
 
 ```bash
+git clone -b fix/client-website-seo-audit https://github.com/menopauseindiaasocial/menopause-india.git
+cd menopause-india
 git fetch && git log --oneline origin/main -3
 ```
 
-If `main` does not contain `docs/seo/`, work from the release branch and do not audit the live site as
-if it matched this code.
+> **Warning.** While the release is unmerged, any branch cut from it contains the whole release.
+> Merging such a branch into `main` would **publish the entire release** to the live site. See
+> [branches and pull requests](SEO-TEAM-GUIDE.md#4-make-a-change).
+
+If `main` contains `docs/seo/`, the release is merged: clone and branch from `main`.
 
 ## Architecture in brief
 

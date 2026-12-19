@@ -32,7 +32,7 @@ See `docs/website-handover.md` for lead delivery, release and rollback. Rebuild 
 - **Podcast episodes:** add new full episodes to `src/content/episodes.js`. The home page, `/podcast` and the episode pages are built from that list.
 - **Blogs:** `src/content/blogs.js`. **Learn pages:** `src/content/articles.js`. Copy an existing object and edit it. The sitemap updates on the next build.
 - **Guides:** `src/content/guides.js`. **Related links:** `src/content/related.js`.
-- **Social links, tagline:** `src/site.config.js`.
+- **Site name, default description, social links, navigation:** `src/site.config.js`.
 - **Colours and fonts:** `src/styles/global.css`, top of the file.
 
 ## Hosting

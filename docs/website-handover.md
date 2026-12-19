@@ -34,7 +34,7 @@ For the client team and their SEO team. Repository `menopauseindiaasocial/menopa
 |---|---|
 | Sitemap to submit after launch | `https://www.themenopauseindia.com/sitemap.xml` (40 URLs) |
 | Lead event | `generate_lead`, fired once per delivered lead, with parameter `lead_type` = `guide_download`, `newsletter` or `care_enquiry` (also `form_type`, `source`, `guide_slug`, `region`). Companion events: `guide_lead`, `newsletter_signup`, `care_enquiry`. Mark only `generate_lead` as a key event, to avoid double counting. |
-| Other events | `resource_gate_open`, `resource_download`, `share`, `podcast_play`, `lead_popup_shown` |
+| Other events | `resource_gate_open`, `resource_download`, `share`, `article_feedback`, `podcast_play`, `lead_popup_shown` |
 | Test traffic | Previews and non-live hosts tag their hits `traffic_type=internal`. GA4's built-in *Internal Traffic* data filter excludes them once set to Active. The live domain never sets it. |
 | Personal data | No name, email or phone number is sent to Analytics. The container's *automatic user-provided data collection* setting is the team's decision. |
 | Search Console verification | No DNS, meta-tag or file verification exists today. The GTM/GA tag that a GA/GTM verification relies on is unchanged. |

@@ -25,8 +25,11 @@ Paths are from the repository root. Back to [README.md](README.md).
 | `src/pages/*.jsx` | Headings and copy that are not in `src/content/` are written directly in the page components. |
 
 Optional fields `author`, `reviewedBy`, `datePublished` and `dateModified` on blogs and Learn pages
-appear on the page (`src/components/Byline.jsx`), in the schema and in the sitemap once filled in.
-Blogs also accept `basedOn` (an episode slug). Fill these only with real, approved information.
+appear on the page (`src/components/Byline.jsx`) and in the schema once filled in. Only the two
+dates affect the sitemap. Blogs also accept `basedOn` (an episode slug). Fill these only with real, approved information.
+
+Not every episode is complete: 9 of the 15 have chapters and none has a transcript yet. The page
+shows each section only when there is data for it.
 
 ## Titles and meta descriptions
 
@@ -57,7 +60,9 @@ A new blog therefore needs its own `seoTitle` and `excerpt`.
 
 Neither is a file in the repository. `scripts/prerender.mjs` writes both into `dist/` on every build.
 
-* **Sitemap:** one entry per item in `staticPaths`. `lastmod` appears only where content has a real date.
+* **Sitemap:** one entry per item in `staticPaths`. `lastmod` appears only where content has a real
+  date: blogs and Learn pages use `dateModified`, else `datePublished` (none are filled in yet);
+  episodes use `datePublished`; `/podcast` uses the first episode's date. Other pages have none.
 * **robots.txt:** allows everything and points to the sitemap. To change it, edit the string near the end of the script.
 
 ## Structured data (JSON-LD)
@@ -67,7 +72,7 @@ Neither is a file in the repository. `scripts/prerender.mjs` writes both into `d
 | `src/components/Seo.jsx` | Shared builders: `organizationSchema`, `breadcrumbSchema`, `authorshipSchema`. |
 | `src/pages/Home.jsx` | `Organization`, `WebSite` |
 | `src/pages/Podcast.jsx` | `Organization`, `PodcastSeries`, `BreadcrumbList` |
-| `src/pages/Episode.jsx` | `Organization`, `PodcastEpisode`, `VideoObject` (with `Clip` chapters), `BreadcrumbList` |
+| `src/pages/Episode.jsx` | `Organization`, `PodcastEpisode`, `VideoObject` (with `Clip` chapters only when the episode has two or more), `BreadcrumbList` |
 | `src/pages/Article.jsx` | `Organization`, `Article`, `BreadcrumbList` |
 | `src/pages/BlogPost.jsx` | `Organization`, `BlogPosting`, `BreadcrumbList`, and `FAQPage` when the body has an `h2` starting "Frequently asked" followed by `h3` + `p` pairs |
 
