@@ -96,7 +96,6 @@ export default function Home() {
                 ▶ Watch the podcast
               </Link>
             </div>
-            <p className="hero__tagline">{site.tagline}</p>
           </div>
 
           <div className="hero__art" aria-hidden="true">

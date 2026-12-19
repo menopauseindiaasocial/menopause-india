@@ -180,6 +180,7 @@ input, textarea { font: inherit; color: inherit; }
 .section--top-tight { padding-top: clamp(24px, 4vw, 40px); }
 .section--petal { background: var(--petal); }
 .section--cream { background: var(--cream-deep); }
+.section--cream .eyebrow { color: var(--rose-dark); }
 .section--ink { background: var(--ink); color: #fff; }
 .section--ink .section__lead { color: rgba(255, 255, 255, 0.78); }
 .section__head { max-width: 680px; margin-bottom: clamp(32px, 5vw, 56px); }
@@ -367,7 +368,7 @@ input, textarea { font: inherit; color: inherit; }
 .podcast-feature__ask:hover { color: var(--blush); }
 .podcast-feature__label {
   display: inline-block; margin-bottom: 12px; padding: 4px 12px 2px; border-radius: 999px;
-  background: var(--rose); color: #fff; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  background: var(--rose); color: var(--ink); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
 }
 .episode-strip { margin-top: 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .episode-mini { display: flex; flex-direction: column; gap: 8px; color: #fff; text-decoration: none; }
@@ -798,7 +799,7 @@ input, textarea { font: inherit; color: inherit; }
 .unpause__part { display: inline-flex; flex-direction: column; }
 .unpause__part small { margin-top: 10px; font-size: 0.9rem; font-weight: 400; font-style: italic; letter-spacing: 0.02em; color: var(--text-soft); }
 .unpause__plus { color: var(--blush); font-weight: 400; }
-.unpause__motto { margin-top: 18px; white-space: nowrap; font-size: clamp(2.6rem, 6vw, 4.8rem); font-weight: 700; line-height: 1; letter-spacing: -0.03em; color: var(--rose); }
+.unpause__motto { margin-top: 18px; white-space: nowrap; font-size: clamp(2.6rem, 6vw, 4.8rem); font-weight: 700; line-height: 1; letter-spacing: -0.03em; color: #eb599f; } /* logo pink, a shade deeper for 3:1 on cream */
 .unpause__un { display: inline-block; font-style: italic; color: var(--rose-deep); overflow: hidden; vertical-align: bottom; max-width: 0; opacity: 0; transition: max-width 0.9s var(--ease) 0.7s, opacity 0.6s 0.7s; }
 .unpause__word.is-shown .unpause__un { max-width: 3em; opacity: 1; }
 .unpause__copy p:not(.eyebrow) { margin-top: 16px; font-size: 1.12rem; color: var(--text-soft); }
@@ -2800,7 +2801,7 @@ a.blog-card {
   font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.04em;
-  color: var(--rose-deep);
+  color: var(--rose-dark);
   background: #ffe3ee;
   padding: 3px 10px 1px;
   border-radius: 999px;
