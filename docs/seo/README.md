@@ -9,6 +9,7 @@ for the incoming SEO team. It describes what exists. It contains no SEO strategy
 2. [SEO-FILE-MAP.md](SEO-FILE-MAP.md): where every SEO-related item lives.
 3. [SEO-TEAM-GUIDE.md](SEO-TEAM-GUIDE.md): how to work, preview and hand over changes safely.
 4. [SEO-OWNERSHIP.md](SEO-OWNERSHIP.md): who owns what, and what needs developer approval.
+5. [OPEN-ITEMS.md](OPEN-ITEMS.md): tasks still open at handover.
 
 Also useful: [the release handover](../website-handover.md) (analytics events, lead delivery, rollback).
 
