@@ -155,24 +155,48 @@ test('Sheet: phone numbers keep every digit; ordinary values are untouched', asy
   assert.match(mail.text, /Mobile: \+1 \(415\)/)
 })
 
-test('Apps Script: stores formulas as text and does not double-prefix', () => {
+// Runs docs/google-sheets-leads.gs against a fake spreadsheet. Real Sheets behaviour (the apostrophe is
+// hidden, simultaneous writes) was checked in a temporary Google Sheet; this covers the script's logic.
+function appsScript() {
   const rows = []
+  const cache = new Map()
   const sheet = {
     getLastRow: () => rows.length,
-    getLastColumn: () => rows[0].length,
     appendRow: (r) => rows.push([...r]),
-    getRange: () => ({ getValues: () => [[...rows[0]]] }),
+    getRange: () => ({ setNumberFormat: () => ({ setValues: ([r]) => rows.push([...r]) }) }),
   }
   const context = {
     LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
-    SpreadsheetApp: { getActiveSpreadsheet: () => ({ getSheetByName: () => sheet }) },
+    CacheService: { getScriptCache: () => ({ get: (k) => cache.get(k) ?? null, put: (k, v) => cache.set(k, v) }) },
+    Utilities: { DigestAlgorithm: {}, Charset: {}, computeDigest: (_a, t) => t, base64Encode: (t) => t },
+    SpreadsheetApp: { getActiveSpreadsheet: () => ({ getSheetByName: () => sheet }), flush() {} },
     ContentService: { createTextOutput: (t) => t },
   }
   vm.createContext(context)
   vm.runInContext(readFileSync(new URL('../docs/google-sheets-leads.gs', import.meta.url), 'utf8'), context)
-  context.doPost({ postData: { contents: JSON.stringify({ type: 'phone', name: '=1+1', phone: "'+91 9876543210", email: 'test@example.org' }) } })
-  const row = Object.fromEntries(rows[0].map((c, i) => [c, rows[1][i]]))
-  assert.equal(row.name, "'=1+1")
-  assert.equal(row.phone, "'+91 9876543210")
-  assert.equal(row.email, 'test@example.org')
+  const send = (data) => context.doPost({ postData: { contents: JSON.stringify(data) } })
+  const saved = () => rows.slice(1).map((r) => Object.fromEntries(rows[0].map((c, i) => [c, r[i]])))
+  return { send, saved, rows }
+}
+
+const sample = { type: 'phone', name: '=1+1', phone: "'+91 9876543210", email: 'test@example.org', submissionId: 'abc', submittedAt: '1' }
+
+test('Apps Script: keeps the 12 columns, stores formulas as text and does not double-prefix', () => {
+  const { send, saved, rows } = appsScript()
+  send(sample)
+  assert.deepEqual([...rows[0]], ['submittedAt', 'type', 'name', 'phone', 'email', 'whatsapp', 'message', 'consent', 'updates', 'guide', 'source', 'page'])
+  assert.equal(saved()[0].name, "'=1+1")
+  assert.equal(saved()[0].phone, "'+91 9876543210")
+  assert.equal(saved()[0].email, 'test@example.org')
+})
+
+test('Apps Script: skips a retry but keeps every different submission', () => {
+  const { send, saved } = appsScript()
+  assert.equal(send(sample), 'ok')
+  assert.equal(send({ ...sample, submittedAt: '2' }), 'duplicate')
+  assert.equal(send({ ...sample, phone: "'+91 9000000000" }), 'ok')
+  assert.equal(send({ ...sample, submissionId: 'def' }), 'ok')
+  send({ ...sample, submissionId: '' })
+  send({ ...sample, submissionId: '' })
+  assert.equal(saved().length, 5)
 })

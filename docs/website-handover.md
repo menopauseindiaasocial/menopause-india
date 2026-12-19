@@ -69,13 +69,14 @@ Its destinations are unchanged:
 | Destination | Configuration |
 |---|---|
 | Email via Resend, from `contact@themenopauseindia.com` to `menopauseindiaasocial@gmail.com` (set in `api/contact.js`) | `RESEND_API_KEY`: existing variable, unchanged |
-| Google Sheet via Apps Script, one tab per form type | `FORMS_SHEET_URL`: existing variable, unchanged |
+| Google Sheet via Apps Script, all forms in the `Responses` tab | `FORMS_SHEET_URL`: existing variable, unchanged |
 
 * A lead succeeds if either destination accepts it. Failures are logged in Vercel → Logs.
 * No new variables, databases or services are needed.
-* For de-duplication on the Sheet across retries, update the Apps Script to
-  `docs/google-sheets-leads.gs`: *Deploy → Manage deployments → edit → New version*, so the URL
-  stays the same. Email duplicates are already prevented by Resend's idempotency key.
+* The Sheet script is `docs/google-sheets-leads.gs`. It skips an identical retry for up to 6 hours and
+  stores formula-like text as plain text. To update it: *Deploy → Manage deployments → edit the existing
+  deployment → New version*, so the URL stays the same. Email duplicates are already prevented by
+  Resend's idempotency key.
 
 ## Release and rollback
 
