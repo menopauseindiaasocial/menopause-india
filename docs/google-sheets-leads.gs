@@ -7,6 +7,8 @@
  *  - New columns (source, region, submissionId, leadType) are appended to the right of the header
  *    the first time a lead arrives; nothing is moved or deleted.
  *  - A retry of the same submission (same submissionId) is ignored, so a lead is never added twice.
+ *  - Values starting with = + - or @ are stored as text, never run as formulas. The website API already
+ *    does this; the script repeats it because the web app URL accepts requests from anyone who has it.
  *
  * Setup / update (client action, in the Google account that owns the leads Sheet):
  * 1. Open the leads Sheet → Extensions → Apps Script. Replace the code with this file and Save.
@@ -42,9 +44,16 @@ function doPost(e) {
       if (found) return ContentService.createTextOutput('duplicate');
     }
 
-    sheet.appendRow(header.map(function (c) { return data[c] === undefined || data[c] === null ? '' : String(data[c]); }));
+    sheet.appendRow(header.map(function (c) { return asText(data[c]); }));
     return ContentService.createTextOutput('ok');
   } finally {
     lock.releaseLock();
   }
+}
+
+// A leading apostrophe makes Sheets store the value as plain text. Already-prefixed values are unchanged.
+function asText(value) {
+  if (value === undefined || value === null) return '';
+  var text = String(value);
+  return /^\s*[=+\-@]/.test(text) ? "'" + text : text;
 }

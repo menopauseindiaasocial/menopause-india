@@ -36,6 +36,15 @@ function rateLimited(ip, now = Date.now()) {
 }
 const clean = (v, max = 200) => (typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max) : v)
 
+// Spreadsheet formula injection: Sheets runs a cell starting with = + - or @ as a formula. A leading
+// apostrophe stores it as plain text (Sheets does not display it), which also keeps "+91 ..." numbers
+// intact. Every value is turned into a string first, so arrays or objects cannot slip past the check.
+const sheetCell = (v) => {
+  if (v === null || v === undefined) return v
+  const text = String(v)
+  return /^\s*[=+\-@]/.test(text) ? `'${text}` : text
+}
+
 // Appends the submission as a row in the Google Sheet (see docs/google-sheets-leads.gs).
 async function saveToSheet(payload) {
   const url = process.env.FORMS_SHEET_URL || process.env.VITE_FORMS_ENDPOINT
@@ -43,7 +52,7 @@ async function saveToSheet(payload) {
   const response = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify(payload),
+    body: JSON.stringify(Object.fromEntries(Object.entries(payload).map(([k, v]) => [k, sheetCell(v)]))),
   })
   if (!response.ok) throw new Error(`Sheet responded ${response.status}`)
   return true

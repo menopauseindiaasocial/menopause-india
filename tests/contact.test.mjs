@@ -3,6 +3,8 @@
 // call and nothing leaves the machine.
 import { test, beforeEach } from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import vm from 'node:vm'
 
 process.env.RESEND_API_KEY = 're_test_key'
 process.env.FORMS_SHEET_URL = 'https://script.google.com/macros/s/TEST/exec'
@@ -123,4 +125,54 @@ test('A retry reuses the same idempotency key, so Resend sends one email', async
   await post(body)
   const keys = calls.filter((c) => c.to === 'resend').map((c) => c.headers['idempotency-key'])
   assert.deepEqual(new Set(keys), new Set([`lead-${body.submissionId}`]))
+})
+
+const sentToSheet = () => calls.filter((c) => c.to === 'sheet').at(-1).body
+
+test('Sheet: values that would run as formulas are stored as text, in every field', async () => {
+  for (const bad of ['=HYPERLINK("http://example.invalid","x")', '+1+1', '-2+3', '@SUM(A1)', '  =1+1', '\t=1+1']) {
+    await post(lead({ name: bad, page: bad, source: bad, extra: bad }))
+    for (const field of ['name', 'page', 'source', 'extra']) {
+      assert.match(sentToSheet()[field], /^'[=+\-@]/, `${field}: ${JSON.stringify(bad)}`)
+    }
+  }
+})
+
+test('Sheet: arrays cannot bypass the formula check', async () => {
+  await post(lead({ name: ['=1+1'] }))
+  assert.equal(sentToSheet().name, "'=1+1")
+})
+
+test('Sheet: phone numbers keep every digit; ordinary values are untouched', async () => {
+  for (const phone of ['+91 9876543210', '+44 20 7946 0958', '+1 (415) 555-0100']) {
+    await post(lead({ phone, whatsapp: phone, name: 'Asha Rao' }))
+    assert.equal(sentToSheet().phone, `'${phone}`)
+    assert.equal(sentToSheet().whatsapp, `'${phone}`)
+    assert.equal(sentToSheet().name, 'Asha Rao')
+    assert.equal(sentToSheet().email, 'test@example.org')
+  }
+  const mail = calls.filter((c) => c.to === 'resend').at(-1).body
+  assert.match(mail.text, /Mobile: \+1 \(415\)/)
+})
+
+test('Apps Script: stores formulas as text and does not double-prefix', () => {
+  const rows = []
+  const sheet = {
+    getLastRow: () => rows.length,
+    getLastColumn: () => rows[0].length,
+    appendRow: (r) => rows.push([...r]),
+    getRange: () => ({ getValues: () => [[...rows[0]]] }),
+  }
+  const context = {
+    LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
+    SpreadsheetApp: { getActiveSpreadsheet: () => ({ getSheetByName: () => sheet }) },
+    ContentService: { createTextOutput: (t) => t },
+  }
+  vm.createContext(context)
+  vm.runInContext(readFileSync(new URL('../docs/google-sheets-leads.gs', import.meta.url), 'utf8'), context)
+  context.doPost({ postData: { contents: JSON.stringify({ type: 'phone', name: '=1+1', phone: "'+91 9876543210", email: 'test@example.org' }) } })
+  const row = Object.fromEntries(rows[0].map((c, i) => [c, rows[1][i]]))
+  assert.equal(row.name, "'=1+1")
+  assert.equal(row.phone, "'+91 9876543210")
+  assert.equal(row.email, 'test@example.org')
 })
