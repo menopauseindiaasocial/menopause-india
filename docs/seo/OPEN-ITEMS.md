@@ -10,6 +10,7 @@ stops the website or the forms from working.
 | Search Console | Verify the site and submit `https://www.themenopauseindia.com/sitemap.xml`. |
 | Analytics | Mark `generate_lead` as a key event; decide on the internal-traffic filter ([release handover](../website-handover.md)). |
 | Authors, dates and medical review | Supply real names, dates and reviewers. Fields are empty until then. Agree an editorial and review policy. |
+| Medical review of the 10 newest blogs | The source document marks them "Draft for review" and advises medical review (supplements, creatine, early menopause, joint pain, belly fat, walking, rosemary oil). Confirm the review before or soon after publication. |
 | Podcast episodes | Add the missing chapters and transcripts, and confirm guest names and credentials. |
 | Blog and video credits | Confirm who should be credited. |
 | Article updates and new topics | Plan and write them; medical content needs clinical review first. |

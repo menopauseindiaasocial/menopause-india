@@ -16,7 +16,7 @@ Paths are from the repository root. Back to [README.md](README.md).
 
 | File | What it holds |
 |---|---|
-| `src/content/blogs.js` | 12 blogs: `slug`, `title`, `seoTitle`, `excerpt`, `category`, `keywords`, `body`, `references`. |
+| `src/content/blogs.js` | 22 blogs: `slug`, `title`, `seoTitle`, `excerpt`, `category`, `keywords`, `body`, `references`. |
 | `src/content/articles.js` | 7 Learn pages: `slug`, `title`, `short`, `excerpt`, `category`, `body`; also the category list. |
 | `src/content/episodes.js` | 15 podcast episodes: `slug`, `youtubeId`, `title`, `youtubeTitle`, `datePublished`, `durationSeconds`, `topic`, `guests`, `summary`, `keyQuestions`, `chapters`, `transcript`, `related`. |
 | `src/content/guides.js` | 3 PDF guides: title, description, file path, episode credit. |
