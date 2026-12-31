@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<!-- Google tag (GTM-MRN4WNCB), same as the rest of the site -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MRN4WNCB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  if (!/^(www\.)?themenopauseindia\.com$/.test(location.hostname)) gtag('set', { traffic_type: 'internal' });
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ef5da2">
+<!-- DRAFT: remove the next line once a doctor has approved the result wording. -->
+<meta name="robots" content="noindex, nofollow">
+<title>Is it perimenopause? A free 1-minute check | Menopause India</title>
+<meta name="description" content="Answer 5 quick questions and see which stage your answers point to, plus 3 questions to take to your doctor. Free, and not a diagnosis.">
+<link rel="canonical" href="https://www.themenopauseindia.com/assessment">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:site_name" content="Menopause India">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.themenopauseindia.com/assessment">
+<meta property="og:title" content="Is it perimenopause? A free 1-minute check">
+<meta property="og:description" content="5 questions, about a minute. See which stage your answers point to and what to ask your doctor.">
+<meta property="og:image" content="https://www.themenopauseindia.com/brand/og-image.png">
+<style>
+@font-face{font-family:'Cambay';src:url('/assessment/fonts/Cambay-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Cambay';src:url('/assessment/fonts/Cambay-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Cambay';src:url('/assessment/fonts/Cambay-BoldItalic.woff2') format('woff2');font-weight:700;font-style:italic;font-display:swap}
+:root{--blush:#ffa4c2;--rose:#ef5da2;--rose-deep:#c4306f;--rose-dark:#a8285e;--petal:#fff0f5;--cream:#fff8f4;--ink:#241f20;--soft:#5e5155;--line:#f3d6e0;
+ --shadow-sm:0 2px 8px rgba(196,48,111,.07);--shadow:0 14px 32px -14px rgba(196,48,111,.3);--ease:cubic-bezier(.22,1,.36,1)}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Cambay','Segoe UI',system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.55;color:var(--ink);-webkit-font-smoothing:antialiased;background:var(--cream);min-height:100dvh}
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 80% 45% at 100% 0%,#ffd9e6 0%,transparent 62%),radial-gradient(ellipse 70% 40% at 0% 100%,#ffe4ec 0%,transparent 60%)}
+button,input{font:inherit;color:inherit}
+h1,h2,h3{margin:0;line-height:1.12;letter-spacing:-.015em;text-wrap:balance}
+p{margin:0}
+a{color:var(--rose-deep)}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px;border-radius:10px}
+h1:focus,h2:focus{outline:none}
+[hidden]{display:none!important}
+
+/* Shell: full screen on phones, a floating card on larger screens */
+.app{max-width:540px;min-height:100dvh;margin:0 auto;padding:18px 20px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+.scr{display:flex;flex-direction:column;flex:1;animation:in .45s var(--ease) both}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.grow{flex:1;min-height:22px}
+
+/* Top bars */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top img{height:38px;width:auto;display:block}
+.top a.site{font-size:.9rem;font-weight:700;text-decoration:none;padding:7px 14px 4px;border-radius:99px;background:#fff;box-shadow:var(--shadow-sm)}
+.top a.site:hover{background:var(--petal)}
+.bar{display:flex;align-items:center;gap:12px}
+.bar button,.bar a{flex:none;width:42px;height:42px;display:grid;place-items:center;border:0;border-radius:50%;background:#fff;color:var(--rose-deep);cursor:pointer;box-shadow:var(--shadow-sm);transition:transform .2s var(--ease),background .2s}
+.bar button:hover,.bar a:hover{background:var(--petal);transform:scale(1.06)}
+.bar svg{width:20px;height:20px}
+.prog{flex:1;height:10px;border-radius:99px;background:#fbe3ec;overflow:hidden}
+.prog i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blush),var(--rose));transition:width .6s var(--ease)}
+.gap{height:26px}
+.count{margin:26px 0 8px;font-size:.78rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--rose-deep)}
+
+/* Type */
+h1{font-size:clamp(2.3rem,10vw,3.1rem);line-height:1.04}
+h1 em,h2 em{font-style:italic;color:var(--rose)}
+h2{font-size:clamp(1.6rem,6.6vw,2rem);margin-bottom:8px}
+.sub{font-size:1.15rem;color:var(--soft);margin-top:12px}
+.hint{color:var(--soft)}
+.big{font-size:1.15rem;color:var(--soft);margin-top:6px}
+.tiny{font-size:.85rem;color:var(--soft);margin-top:10px;text-align:center}
+.eyebrow{display:inline-block;align-self:flex-start;padding:6px 14px 3px;border-radius:99px;background:#fff;box-shadow:var(--shadow-sm);font-size:.75rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--rose-deep);margin-bottom:14px}
+
+/* Buttons */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:22px;padding:17px 22px 14px;border:0;border-radius:99px;background:linear-gradient(135deg,#d2397b,var(--rose-deep));color:#fff;font-weight:700;font-size:1.08rem;text-align:center;text-decoration:none;cursor:pointer;box-shadow:0 14px 26px -12px rgba(196,48,111,.75);transition:transform .2s var(--ease),box-shadow .2s,filter .2s}
+.btn svg{width:20px;height:20px;margin-top:-3px;transition:transform .25s var(--ease)}
+.btn:hover{transform:translateY(-2px);filter:brightness(.95)}
+.btn:hover svg{transform:translateX(4px)}
+.btn:active{transform:translateY(0)}
+.btn:disabled{opacity:.6;cursor:default;transform:none}
+.btn.ghost{background:#fff;color:var(--rose-deep);box-shadow:inset 0 0 0 2px var(--rose-deep);margin-top:12px}
+.btn.ghost:hover{background:var(--petal);filter:none}
+
+/* Start screen */
+.art{position:relative;height:226px;margin:10px 0 6px}
+.ring{position:absolute;left:50%;top:50%;width:156px;height:156px;margin:-78px 0 0 -78px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 12px rgba(255,255,255,.55),0 24px 48px -18px rgba(196,48,111,.45)}
+.ring img{width:84px;height:auto}
+.bub{position:absolute;background:#fff;border-radius:18px 18px 18px 5px;padding:8px 14px 5px;font-size:.92rem;font-weight:700;color:var(--ink);box-shadow:var(--shadow);white-space:nowrap;animation:float 6s ease-in-out infinite}
+.bub:nth-of-type(2n){border-radius:18px 18px 5px 18px;background:var(--ink);color:#fff}
+.bub.b1{left:0;top:8px}
+.bub.b2{right:0;top:44px;animation-delay:-1.5s}
+.bub.b3{left:2%;bottom:34px;animation-delay:-3s;background:var(--rose);color:var(--ink)}
+.bub.b4{right:2%;bottom:2px;animation-delay:-4.5s}
+@keyframes float{50%{transform:translateY(-7px)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding:0;list-style:none}
+.chips li{display:flex;align-items:center;gap:6px;padding:7px 14px 4px;border-radius:99px;background:#fff;box-shadow:var(--shadow-sm);font-weight:700;font-size:.95rem}
+.chips svg{width:16px;height:16px;color:var(--rose-deep);margin-top:-3px}
+
+/* Answer options */
+.opts{display:grid;gap:10px;margin-top:18px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{position:relative;display:flex;align-items:center;gap:12px;text-align:left;padding:15px 16px 12px;background:#fff;border:2px solid transparent;border-radius:18px;cursor:pointer;font-weight:700;box-shadow:var(--shadow-sm),inset 0 0 0 1px var(--line);transition:transform .2s var(--ease),box-shadow .2s,border-color .15s,background .15s;animation:in .45s var(--ease) both}
+.opt:nth-child(2){animation-delay:.04s}.opt:nth-child(3){animation-delay:.08s}.opt:nth-child(4){animation-delay:.12s}.opt:nth-child(5){animation-delay:.16s}.opt:nth-child(6){animation-delay:.2s}.opt:nth-child(7){animation-delay:.24s}
+.opts.two .opt{justify-content:center;text-align:center;padding:20px 10px 16px;font-size:1.08rem}
+.opt:hover{transform:translateY(-2px);box-shadow:var(--shadow),inset 0 0 0 1px var(--blush)}
+.opt.sel{border-color:var(--rose-deep);background:var(--petal);box-shadow:var(--shadow)}
+.opt.off{opacity:.45}
+.opt .ic{flex:none;width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:var(--petal);color:var(--rose-deep);transition:background .15s,color .15s}
+.opt .ic svg,.item .ic svg{width:22px;height:22px}
+.opt.sel .ic{background:var(--rose-deep);color:#fff}
+.opt .tx{flex:1;padding-top:2px}
+.opt .dot{flex:none;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line);transition:box-shadow .15s,background .15s}
+.opt.sel .dot{box-shadow:inset 0 0 0 7px var(--rose-deep);background:#fff}
+.many .opt .dot{border-radius:7px}
+.many .opt.sel .dot{box-shadow:none;background:var(--rose-deep) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/16px no-repeat}
+
+/* Cards */
+.card{background:#fff;border-radius:24px;padding:20px 20px 18px;margin-top:16px;box-shadow:var(--shadow-sm),inset 0 0 0 1px var(--line)}
+.card h3{font-size:1.2rem}
+.ticks{margin:10px 0 0;padding:0;list-style:none}
+.ticks li{display:flex;gap:10px;align-items:flex-start;margin-top:8px}
+.ticks li::before{content:'';flex:none;width:22px;height:22px;margin-top:1px;border-radius:50%;background:var(--petal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c4306f' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/13px no-repeat}
+.badge{width:72px;height:72px;margin:26px 0 18px;display:grid;place-items:center;border-radius:24px;background:linear-gradient(135deg,var(--blush),var(--rose));color:#fff;box-shadow:var(--shadow);transform:rotate(-6deg)}
+.badge svg{width:36px;height:36px}
+
+/* Contact form */
+.f{margin-top:16px}
+.f label{display:block;font-weight:700;font-size:.95rem;margin-bottom:6px}
+.f input[type=text],.f input[type=tel]{width:100%;padding:15px 16px 12px;border:0;border-radius:16px;background:#fff;box-shadow:var(--shadow-sm),inset 0 0 0 1.5px var(--line);transition:box-shadow .15s}
+.f input:focus{outline:none;box-shadow:var(--shadow),inset 0 0 0 2px var(--rose-deep)}
+.tel{display:flex;align-items:stretch;gap:8px}
+.tel span{display:grid;place-items:center;padding:3px 16px 0;border-radius:16px;background:var(--petal);box-shadow:inset 0 0 0 1.5px var(--line);font-weight:700}
+.agree{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:.9rem;color:var(--soft);cursor:pointer}
+.agree input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--rose-deep)}
+.err{min-height:1.4em;margin-top:10px;color:#b3261e;font-weight:700;font-size:.95rem}
+
+/* Summary */
+.stage{position:relative;overflow:hidden;color:#fff;border-radius:28px;padding:24px 22px 22px;margin-top:18px;background:radial-gradient(ellipse 80% 70% at 100% 0%,rgba(239,93,162,.55),transparent 60%),var(--ink);box-shadow:0 26px 50px -24px rgba(36,31,32,.6)}
+.stage small{display:block;font-size:.75rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--blush);margin-bottom:8px}
+.stage h3{font-size:1.65rem;margin-bottom:8px}
+.stage p{color:#f4e8ec}
+.stage a{color:var(--blush);font-weight:700;white-space:nowrap}
+.path{display:grid;grid-template-columns:repeat(3,1fr);margin:22px 0 0;padding:0;list-style:none}
+.path li{position:relative;padding-top:26px;text-align:center;font-size:.8rem;font-weight:700;line-height:1.25;color:rgba(255,255,255,.55)}
+.path li::before{content:'';position:absolute;top:7px;left:-50%;width:100%;height:2px;background:rgba(255,255,255,.22)}
+.path li:first-child::before{display:none}
+.path li::after{content:'';position:absolute;top:1px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--ink);box-shadow:inset 0 0 0 2px rgba(255,255,255,.4)}
+.path li.here{color:#fff}
+.path li.here::after{background:var(--rose);box-shadow:0 0 0 5px rgba(239,93,162,.3)}
+.note{display:flex;gap:12px;margin-top:14px;padding:14px 16px 12px;background:var(--petal);border-radius:18px;font-weight:700;box-shadow:inset 0 0 0 1.5px var(--blush)}
+.note svg{flex:none;width:22px;height:22px;margin-top:1px;color:var(--rose-deep)}
+.item{display:flex;gap:14px;padding:14px 0 12px;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0;padding-top:12px}
+.item .ic{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:var(--petal);color:var(--rose-deep)}
+.item b{display:block}
+.item span{color:var(--soft)}
+.item a{display:inline-block;margin-top:2px;font-weight:700;font-size:.95rem}
+.qs{margin:6px 0 0;padding:0;list-style:none;counter-reset:q}
+.qs li{position:relative;counter-increment:q;padding:12px 0 10px 46px;border-top:1px solid var(--line);font-weight:700}
+.qs li:first-child{border-top:0}
+.qs li::before{content:counter(q);position:absolute;left:0;top:10px;width:32px;height:32px;padding-top:3px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,var(--blush),var(--rose));color:#fff;font-size:.95rem}
+.cta{margin-top:26px;text-align:center}
+.cta>p:first-child{color:var(--soft)}
+
+
+/* ---------- Larger screens ---------- */
+@media (min-width:700px){
+ body{display:flex;align-items:center;justify-content:center;padding:24px 20px}
+ .app{width:100%;max-width:600px;min-height:0;padding:28px 36px 32px;background:rgba(255,255,255,.88);border:1px solid #fff;border-radius:36px;box-shadow:0 40px 80px -40px rgba(196,48,111,.35),0 2px 10px rgba(196,48,111,.06);backdrop-filter:blur(8px)}
+ .app .grow{min-height:26px}
+}
+/* Wide screens: start screen and summary use two columns so everything fits without scrolling */
+@media (min-width:960px){
+ .app[data-s="0"]{max-width:1040px;padding:30px 48px 40px}
+ .start{display:grid;grid-template-columns:1.05fr .95fr;column-gap:40px;row-gap:22px;align-items:center}
+ .start .top{grid-column:1/-1;margin-bottom:8px}
+ .start .grow{display:none}
+ .start .copy{grid-column:1;grid-row:2}
+ .start .art{grid-column:2;grid-row:2;height:380px;margin:0}
+ .start .ring{width:230px;height:230px;margin:-115px 0 0 -115px}
+ .start .ring img{width:124px}
+ .start .bub{font-size:1.02rem;padding:10px 18px 7px}
+ .start .bub.b1{left:4%;top:26px}.start .bub.b2{right:0;top:76px}.start .bub.b3{left:0;bottom:70px}.start .bub.b4{right:6%;bottom:22px}
+ .start h1{font-size:3.5rem}
+ .start .btn{max-width:340px}
+ .start .tiny{text-align:left}
+ .app[data-s="3"]{max-width:1000px}
+ .app[data-s="3"] .opts{grid-template-columns:repeat(3,1fr)}
+ .app[data-s="3"] #cont{max-width:340px;align-self:flex-end}
+ .app[data-s="8"]{max-width:980px;padding:30px 48px 40px}
+ .sum{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px;align-items:start}
+ .sum>*{margin-top:0}
+ .sum .stage,.sum .note,.sum .cta,.sum.solo .card{grid-column:1/-1}
+ .sum .stage{display:grid;grid-template-columns:1.2fr 1fr;column-gap:36px;align-items:center;padding:30px 34px}
+ .sum .stage small,.sum .stage h3,.sum .stage p{grid-column:1}
+ .sum .stage .path{grid-column:2;grid-row:1/span 3;margin:0}
+ .sum .cta{margin-top:8px}
+ .sum .cta .btns{display:flex;gap:14px;justify-content:center}
+ .sum .cta .btn{width:auto;min-width:250px;margin-top:18px}
+}
+@media (min-width:700px){
+ .fields{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}
+ .fields .f:last-child{grid-column:1/-1}
+ .app[data-s="7"]{max-width:680px}
+}
+/* Short windows (small laptops): tighten spacing so each step fits without scrolling */
+@media (min-width:700px) and (max-height:720px){
+ body{padding:8px 16px;font-size:16px}
+ .app{padding:16px 32px 18px;border-radius:30px}
+ .gap{height:8px}
+ .big{font-size:1.05rem}
+ .app[data-s="6"]{max-width:760px}
+ .app .grow{min-height:8px}
+ .bar button,.bar a{width:38px;height:38px}
+ .count{margin:12px 0 2px}
+ h2{font-size:1.5rem;margin-bottom:2px}
+ .opts{gap:7px;margin-top:10px}
+ .opt{padding:11px 14px 8px;border-radius:16px}
+ .opts.two .opt{padding:14px 10px 11px}
+ .opt .ic{width:36px;height:36px}
+ .btn{padding:14px 22px 11px;margin-top:14px}
+ .badge{width:48px;height:48px;border-radius:16px;margin:6px 0 8px}
+ .badge svg{width:28px;height:28px}
+ .card{padding:14px 18px 12px;margin-top:10px;border-radius:20px}
+ .ticks{margin-top:4px}
+ .ticks li{margin-top:3px}
+ .f{margin-top:10px}
+ .f input[type=text],.f input[type=tel]{padding:11px 14px 8px}
+ .agree{margin-top:12px}
+ .err{margin-top:6px;min-height:1.2em}
+}
+@media (min-width:960px) and (max-height:720px){
+ .app[data-s="0"]{padding:22px 44px 26px}
+ .start{row-gap:10px}
+ .start .tiny{margin-top:6px}
+ .start .art{height:320px}
+ .start .ring{width:200px;height:200px;margin:-100px 0 0 -100px}
+ .start h1{font-size:3.1rem}
+}
+}
+@media (prefers-reduced-motion:reduce){.scr,.opt,.bub{animation:none}.btn,.opt,.bar button,.bar a{transition:none}}
+</style>
+</head>
+<body>
+<main class="app" id="app"></main>
+<noscript><p style="padding:24px">This check needs JavaScript. You can read our articles at <a href="/blogs">themenopauseindia.com/blogs</a>.</p></noscript>
+<script>
+(function(){
+// ---- Setting. Paste the Apps Script web app URL (ends in /exec) from docs/assessment-sheet.gs.
+// While it is empty the page works as a preview: nothing is saved anywhere. ----
+const SHEET_URL='';
+
+const qs=new URLSearchParams(location.search),SRC={};
+['utm_source','utm_medium','utm_campaign'].forEach(k=>SRC[k]=(qs.get(k)||'').slice(0,100));
+const VISIT=Math.random().toString(36).slice(2,10),sentSteps={};
+const post=d=>fetch(SHEET_URL,{method:'POST',body:new URLSearchParams({visit:VISIT,...SRC,...d})});
+// Funnel counts only: the step name and where she came from, never her answers.
+function step(name){
+  if(sentSteps[name])return;sentSteps[name]=1;
+  window.dataLayer.push({event:'assessment_step',assessment_step:name});
+  if(SHEET_URL)post({type:'step',step:name}).catch(()=>{});
+}
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const app=$('#app');
+const TOP='<div class="top"><a href="/" aria-label="Menopause India home"><img src="/brand/logo-primary.png" alt="Menopause India" height="40"></a><a class="site" href="/">Visit website</a></div>';
+
+// ---- Symptoms: how she says it, our label, one plain line, one doctor question, a blog to read ----
+// DRAFT wording: needs a doctor's approval before launch. Never a diagnosis.
+const S={
+ sleep:['I keep waking up in the night','Broken sleep','Waking in the small hours and lying awake is very common in the years around menopause. Shifting hormones and night sweats are often part of it.','What might be disturbing my sleep, and what are my options?','menopause-sleep-problems-after-40'],
+ heat:['I get sudden waves of heat or sweating','Hot flushes','A sudden rush of heat is one of the most recognised signs of hormone changes. It is treatable, so you do not have to simply put up with it.','What can I do about hot flushes, and what is safe for me?',''],
+ mood:['I snap easily or feel low or anxious','Mood changes','Many women feel more irritable, low or anxious in these years. It says nothing bad about you, and support is available.','Could hormones, sleep or something else be behind my mood changes?',''],
+ weight:['My weight is settling around my waist','Belly weight','From the 40s the body often stores more fat around the middle, even when food and activity have not changed.','Should my thyroid and blood sugar be checked because of this weight change?','belly-fat-after-40-menopause'],
+ fog:['I lose words and feel tired all the time','Brain fog and tiredness','Forgetting words and feeling drained are common in these years. Low iron, low B12 or a thyroid problem can cause the same thing, so they are worth ruling out.','Should I be tested for iron, B12 and thyroid?','menopause-brain-fog-after-40'],
+ joints:['My joints feel stiff or achy','Joint aches','New aches and morning stiffness often show up around this time, and the right kind of movement usually helps.','Could my joint pain be linked to this stage, and do I need a bone health check?','joint-pain-after-40-perimenopause'],
+ dry:['I have vaginal dryness or sex is painful','Dryness','This is very common and rarely spoken about. There are effective treatments, so please do not suffer in silence.','What can I use for dryness, and can I keep using it long term?','']
+};
+// Line icons (24x24, drawn with the text colour) for the symptoms and a few screens.
+const svg=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
+const IC={
+ sleep:svg('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/><path d="M17 3v3M15.5 4.5h3"/>'),
+ heat:svg('<path d="M12 3c.6 3 3.2 4.6 4.6 6.8A6 6 0 1 1 6.5 13c0-1.6.7-2.9 1.6-3.8.2 1.6 1.1 2.6 2.4 2.8C10 9 10.5 5.500 12 3Z"/>'),
+ mood:svg('<circle cx="12" cy="12" r="9"/><path d="M8.5 15.5c1.800-1.300 5.200-1.300 7 0"/><path d="M9 9.500h.01M15 9.500h.01"/>'),
+ weight:svg('<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8.5 10a5 5 0 0 1 7 0"/><path d="M12 12.500l1.300-2.200"/>'),
+ fog:svg('<path d="M7 17h10a4 4 0 0 0 .5-7.970A6 6 0 0 0 6 8.500 4.250 4.250 0 0 0 7 17Z"/><path d="M9 20.500h6"/>'),
+ joints:svg('<circle cx="7" cy="17" r="3.2"/><circle cx="17" cy="7" r="3.2"/><path d="M9.3 14.7l5.4-5.4"/>'),
+ dry:svg('<path d="M12 3.500c3 3.600 5.500 6.600 5.500 9.800a5.500 5.500 0 0 1-11 0c0-3.200 2.500-6.200 5.500-9.800Z"/>'),
+ arrow:svg('<path d="M5 12h14M13 6l6 6-6 6"/>'),
+ check:svg('<path d="M5 12.500l4.500 4.500L19 7.500"/>'),
+ heart:svg('<path d="M12 20s-7-4.400-7-9.600A4 4 0 0 1 12 8a4 4 0 0 1 7 2.400C19 15.600 12 20 12 20Z"/>'),
+ alert:svg('<circle cx="12" cy="12" r="9"/><path d="M12 7.500v5.500M12 16.500h.01"/>')
+};
+const AGES=['Under 35','35 to 39','40 to 44','45 to 49','50 to 54','55 or older'];
+const PER={regular:'Regular, as usual',changing:'Changing or unpredictable',under:'Stopped, less than a year ago',over:'Stopped, more than a year ago',unsure:'Not sure, or it doesn’t apply to me'};
+const IMP={low:'It’s a nuisance',mid:'It gets in the way of my day',high:'It’s wearing me out. I need help'};
+const A={age:null,per:null,str:[],imp:null,aware:null,name:'',wa:'',city:'',ok:false,sent:''};
+
+// ---- Result rules: based on age band (0 = under 35 ... 5 = 55 or older) and periods. ----
+// at: which step of the path to highlight (0 early changes, 1 perimenopause, 2 after menopause, -1 none).
+function stage(){
+ const a=A.age,p=A.per;
+ if(p==='unsure')return{h:'Your periods can’t guide us here',t:'A hysterectomy, a hormonal IUD or the pill can mask the usual pattern. Your age and symptoms tell more of the story, and a doctor can help you make sense of them.',at:-1};
+ if(p==='over')return a>=3
+   ?{h:'You may be past menopause',t:'Menopause is confirmed after 12 months in a row without a period. From here, looking after your bones and heart matters more.',at:2,bleed:1}
+   :{h:'Please see a doctor soon',t:'Periods stopping for a year before the age of 45 is earlier than usual, and it is important to find out why.',at:-1,blog:'early-menopause-india-periods-stop-at-40'};
+ if(p==='under')return a>=3
+   ?{h:'You may be in late perimenopause',t:'Longer and longer gaps between periods are common as menopause gets closer.',at:1,blog:'perimenopause-vs-menopause'}
+   :{h:'This is worth a doctor’s visit',t:'At your age, periods can stop for several different reasons. A doctor can help work out which one applies to you.',at:-1,blog:'early-menopause-india-periods-stop-at-40'};
+ if(a===5)return{h:'This is worth a doctor’s visit',t:'For most women periods have ended by 55. If you still have bleeding, a doctor should look into the reason.',at:-1};
+ if(p==='changing')return a>=2
+   ?{h:'You may be in perimenopause',t:'Perimenopause is the run-up to your last period. Periods that change in timing or flow are one of its clearest signs.',at:1,blog:'signs-of-perimenopause-after-40'}
+   :{h:'This is worth a doctor’s visit',t:'Before 40, periods can change for many reasons, and perimenopause is only one possibility.',at:-1};
+ if(!A.str.length)return{h:'No clear signs at the moment',t:'Your periods are regular and none of the symptoms on our list are troubling you. Take the check again if things change.',at:-1};
+ if(a>=2)return{h:'This could be early perimenopause',t:'Symptoms can start while periods are still regular. Other causes are possible too, so it is worth a conversation with your doctor.',at:0,blog:'signs-of-perimenopause-after-40'};
+ if(a===1)return{h:'Possible, but not certain',t:'Early changes can begin in the late 30s, but at your age other causes are more common and should be checked first.',at:-1};
+ return{h:'Perimenopause is unlikely at your age',t:'How you feel still matters and deserves attention. A doctor can look for other causes.',at:-1};
+}
+function reassure(){
+ const s=A.str[0];
+ if(!s)return['Thank you, that’s helpful.','Even with no symptoms, it helps to know your stage and what to keep an eye on.'];
+ return[A.aware==='Yes'?'You’re right to follow this up.':'It’s not all in your head.',S[s][2]];
+}
+function doctorQs(){
+ const mine=A.str.slice(0,2).map(k=>S[k][3]);
+ const general=['Could what I’m feeling be perimenopause, or should we rule out other causes first?','Are there any tests I should have at my age?','What changes should I look out for in the coming year?','What should I do now to protect my bones and heart?'];
+ return (A.str.length?[general[0]]:[]).concat(mine,general.slice(1)).slice(0,3);
+}
+
+// ---- Screens ----
+const bar=(n,q)=>'<div class="bar"><button class="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="prog" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+n+'"><i style="width:'+n+'%"></i></div><a href="/" aria-label="Leave the check and go to the website"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></a></div>'+'<div class="gap"></div>';
+const opts=(list,cls,key)=>'<div class="opts '+cls+'" data-key="'+key+'">'+list.map(([v,t])=>'<button class="opt" data-v="'+v+'">'+(cls==='two'?t:'<span class="tx">'+t+'</span><span class="dot"></span>')+'</button>').join('')+'</div>';
+const blogLink=(slug,text)=>slug?'<a href="/blogs/'+slug+'?utm_source=assessment">'+text+'</a>':'';
+const V={
+ 0:()=>TOP+'<div class="grow"></div><div class="art" aria-hidden="true"><div class="ring"><img src="/brand/brandmark.png" alt=""></div><span class="bub b1">Why can’t I sleep?</span><span class="bub b2">Is it just stress?</span><span class="bub b3">Where did that word go?</span><span class="bub b4">Is this normal?</span></div><div class="copy"><h1 tabindex="-1">Is it <em>perimenopause?</em></h1><p class="sub">5 quick questions. About a minute. Free.</p><button class="btn" data-go="1">Start the check'+IC.arrow+'</button><p class="tiny">Not a diagnosis. A clear place to start.</p><p class="tiny">To see your summary, we ask for your first name and WhatsApp number at the end.</p></div><div class="grow" style="min-height:0"></div>',
+ 1:()=>bar(12,1)+'<h2 tabindex="-1">What is your age?</h2>'+opts(AGES.map((t,i)=>[i,t]),'two','age'),
+ 2:()=>bar(28,2)+'<h2 tabindex="-1">What are your periods like at the moment?</h2>'+opts(Object.entries(PER),'','per'),
+ 3:()=>bar(44,3)+'<h2 tabindex="-1">What is troubling you the most?</h2><p class="hint">Choose up to 3.</p><div class="opts many">'+Object.entries(S).map(([k,v])=>'<button class="opt" data-s="'+k+'" aria-pressed="false"><span class="ic">'+IC[k]+'</span><span class="tx">'+v[0]+'</span><span class="dot"></span></button>').join('')+'</div><div class="grow"></div><button class="btn" id="cont" style="margin-top:0">Continue</button>',
+ 4:()=>bar(60,4)+'<h2 tabindex="-1">How much is this affecting your daily life?</h2>'+opts(Object.entries(IMP),'','imp'),
+ 5:()=>bar(74,5)+'<h2 tabindex="-1">Has a doctor or anyone else said this might be perimenopause?</h2>'+opts([['Yes','Yes'],['No','No, nobody has'],['Unsure','I’m not sure']],'','aware'),
+ 6:()=>{const[h,t]=reassure();return bar(84)+'<div class="badge" aria-hidden="true">'+IC.heart+'</div><h2 tabindex="-1">'+h+'</h2><p class="big">'+t+'</p><div class="card"><b>Your summary is ready. Inside:</b><ul class="ticks"><li>The stage your answers point to</li>'+(A.str.length?'<li>What may be behind how you feel</li>':'')+'<li>3 questions to take to your doctor</li></ul></div><div class="grow"></div><button class="btn" data-go="7" style="margin-top:0">See my summary'+IC.arrow+'</button>'},
+ 7:()=>bar(94)+'<h2 tabindex="-1">Where can we reach you?</h2><p class="hint">Your summary opens on the next screen.</p><div class="fields"><div class="f"><label for="n">First name</label><input type="text" id="n" autocomplete="given-name" maxlength="40"></div><div class="f"><label for="w">WhatsApp number</label><div class="tel"><span>+91</span><input type="tel" id="w" inputmode="numeric" autocomplete="tel-national" maxlength="16"></div></div><div class="f"><label for="c">City</label><input type="text" id="c" autocomplete="address-level2" maxlength="40"></div></div><label class="agree"><input type="checkbox" id="ok"><span>I agree that Menopause India can save my answers and message me on WhatsApp about my summary and helpful updates. I can ask to stop at any time.</span></label><p class="err" id="err" role="alert"></p><div class="grow" style="min-height:0"></div><button class="btn" id="send" style="margin-top:6px">Show my summary</button>',
+ 8:()=>{const g=stage(),path=['Early changes','Perimenopause','After menopause'];
+  const note=t=>'<p class="note">'+IC.alert+'<span>'+t+'</span></p>';
+  return TOP+'<h2 tabindex="-1" style="margin-top:26px">Here’s what we found, <em id="nm"></em>.</h2>'
+  +'<div class="sum'+(A.str.length?'':' solo')+'"><section class="stage"><small>What your answers point to</small><h3>'+g.h+'</h3><p>'+g.t+'</p>'+(g.at>=0?'<ol class="path">'+path.map((x,i)=>'<li'+(i===g.at?' class="here" aria-current="step"':'')+'>'+x+'</li>').join('')+'</ol>':'')+'</section>'
+  +(g.bleed?note('Any bleeding after a full year without periods should be checked by a doctor promptly.'):'')
+  +(A.str.includes('mood')&&A.imp==='high'?note('If you ever feel hopeless or unsafe, please call Tele-MANAS on 14416. It is free and open 24 hours a day.'):'')
+  +(A.str.length?'<section class="card"><h3>What you told us</h3>'+A.str.map(k=>'<div class="item"><span class="ic">'+IC[k]+'</span><div><b>'+S[k][1]+'</b><span>'+S[k][2]+'</span></div></div>').join('')+'</section>':'')
+  +'<section class="card"><h3>3 questions to take to your doctor</h3><ol class="qs">'+doctorQs().map(q=>'<li>'+q+'</li>').join('')+'</ol></section>'
+  +'<section class="cta"><p>We’ll send helpful updates to your WhatsApp. Until then, keep learning at your own pace.</p><div class="btns"><a class="btn" href="/blogs?utm_source=assessment">Read our articles'+IC.arrow+'</a><a class="btn ghost" href="/podcast?utm_source=assessment">Listen to the podcast</a></div><p class="tiny">This is general information, not a diagnosis or medical advice.</p></section></div>'}
+};
+
+let cur=0,depth=0; // depth: steps taken this visit; each is a browser history entry so Back works
+function show(n,isBack){
+ if(!isBack&&n!==cur){depth++;history.pushState({s:n,d:depth},'')}
+ cur=n;
+ app.dataset.s=n;app.innerHTML='<div class="scr'+(n===0?' start':'')+'">'+V[n]()+'</div>';scrollTo(0,0);
+ if(n===8)$('#nm').textContent=A.name;
+ if(n===7){$('#n').value=A.name;$('#w').value=A.wa;$('#c').value=A.city;$('#ok').checked=A.ok}
+ const name={0:'Opened',1:'Started',6:'Finished questions',7:'Saw contact screen',8:'Saw summary'}[n];if(name)step(name);
+ const key=$('.opts',app)&&$('.opts',app).dataset.key;
+ if(key&&A[key]!==null)$$('.opt',app).forEach(o=>o.classList.toggle('sel',o.dataset.v===String(A[key])));
+ if(n===3)paint();
+ const h=$('h1,h2',app);if(h&&depth)h.focus({preventScroll:true});
+}
+function paint(){
+ $$('[data-s]',app).forEach(o=>{const on=A.str.includes(o.dataset.s);o.classList.toggle('sel',on);o.setAttribute('aria-pressed',on);o.classList.toggle('off',!on&&A.str.length>=3)});
+ $('#cont').textContent=A.str.length?'Continue':'None of these';
+}
+let busy=false;
+app.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||busy)return;
+ if(b.classList.contains('back')){if(depth)history.back();else show(0,true);return}
+ if(b.dataset.go){show(+b.dataset.go);return}
+ if(b.dataset.s){const k=b.dataset.s,i=A.str.indexOf(k);if(i>=0)A.str.splice(i,1);else if(A.str.length<3)A.str.push(k);paint();return}
+ if(b.id==='cont'){if(A.str.length)show(4);else{A.imp=null;A.aware=null;show(6)}return}
+ if(b.classList.contains('opt')){
+  const k=b.parentElement.dataset.key;A[k]=k==='age'?+b.dataset.v:b.dataset.v;
+  $$('.opt',app).forEach(o=>o.classList.toggle('sel',o===b));
+  busy=true;setTimeout(()=>{busy=false;show(cur+1)},240);return}
+ if(b.id==='send'){
+  let d=$('#w').value.replace(/\D/g,'');if(d.length===12&&d.startsWith('91'))d=d.slice(2);if(d.length===11&&d[0]==='0')d=d.slice(1);
+  const n=$('#n').value.trim(),c=$('#c').value.trim(),ok=$('#ok').checked,err=$('#err');
+  A.name=n;A.wa=d;A.city=c;A.ok=ok;
+  err.textContent=!n?'Please enter your first name.':!/^[6-9]\d{9}$/.test(d)?'Please enter a valid 10-digit mobile number.':!c?'Please enter your city.':!ok?'Please tick the box to continue.':'';
+  if(err.textContent)return;
+  const done=()=>{A.sent=d+'|'+n;window.dataLayer.push({event:'assessment_complete'});show(8)};
+  if(A.sent===d+'|'+n){show(8);return}
+  if(!SHEET_URL){done();return}
+  busy=true;b.disabled=true;b.textContent='One moment…';
+  post({type:'lead',name:n,wa:d,city:c,age:AGES[A.age],periods:PER[A.per],symptoms:A.str.map(k=>S[k][1]).join(', ')||'None',
+    impact:IMP[A.imp]||'',told_before:A.aware||'',result:stage().h,consent:$('.agree span').textContent,referrer:document.referrer.slice(0,200)})
+   .then(r=>r.json()).then(r=>{if(!r.ok)throw 0;busy=false;done()})
+   .catch(()=>{busy=false;b.disabled=false;b.textContent='Show my summary';err.textContent='Sorry, that didn’t go through. Please check your internet and try again.'});
+ }
+});
+addEventListener('popstate',e=>{const st=e.state||{s:0,d:0};depth=st.d||0;show(st.s||0,true)});
+history.replaceState({s:0,d:0},'');show(0,true);
+})();
+</script>
+</body>
+</html>

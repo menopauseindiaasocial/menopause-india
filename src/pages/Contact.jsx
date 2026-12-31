@@ -22,6 +22,11 @@ export default function Contact() {
           <p className="contact-page__lead">
             Questions, topic ideas, collaborations, or just to say hello. Your question could become our next episode.
           </p>
+          <p style={{ marginTop: 16 }}>
+            <a href="/assessment/index.html" className="link-arrow">
+              Wondering if it’s perimenopause? Take the 1-minute check <ArrowRight />
+            </a>
+          </p>
         </div>
 
         <div className="panel contact-page__card">

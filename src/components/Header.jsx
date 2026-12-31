@@ -37,6 +37,10 @@ export default function Header() {
                 </NavLink>
               </li>
             ))}
+            {/* The check is a standalone page in public/assessment, so this is a plain link, not a router link. */}
+            <li>
+              <a href="/assessment/index.html" className="nav__link">Take the check</a>
+            </li>
             <li className="nav__cta-mobile">
               <button className="btn btn--primary btn--block" onClick={() => { setOpen(false); openLead('menu') }}>
                 Get updates

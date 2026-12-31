@@ -96,6 +96,11 @@ export default function Home() {
                 ▶ Watch the podcast
               </Link>
             </div>
+            <p style={{ marginTop: 20 }}>
+              <a href="/assessment/index.html" className="link-arrow">
+                Not sure what’s going on? Take the 1-minute check <ArrowRight />
+              </a>
+            </p>
           </div>
 
           <div className="hero__art" aria-hidden="true">
